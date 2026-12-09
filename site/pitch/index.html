@@ -72,6 +72,20 @@
 .pitch-chat .plan-options .chip[aria-pressed=true]{font-weight:400}
 @media(max-width:520px){.pitch-chat:not(.standalone)>.bar{padding-top:calc(18px + env(safe-area-inset-top))}.pitch-chat:not(.standalone) #consult{padding-top:36px}.pitch-chat .plan-options .chip{padding:7px 10px;font-size:12px}.pitch-chat .plan-options .chip small{display:none}}
 @media(prefers-reduced-motion:reduce){.pitch-chat .message.is-new,.pitch-chat .composer .stage-in,.pitch-chat .composer .stage-nav{animation:none}.pitch-chat .plan-trace .pl-mark{transition:none}}
+
+.pitch-chat .consult-flow{max-width:660px;width:100%}
+.pitch-chat .wizard-progress{margin-bottom:28px;scroll-margin-top:18px}.pitch-chat .wizard-progress .cf-count{white-space:nowrap}
+.pitch-chat .consult-flow .composer{border-top:0;padding:0 0 20px;min-width:0}
+.pitch-chat .step-title{font:300 clamp(19px,2.4vw,26px)/1.45 var(--jp);letter-spacing:.05em;margin:0 0 8px}
+.pitch-chat .step-title:focus{outline:none}
+.pitch-chat .step-note{font:300 13px/1.85 var(--jp);letter-spacing:.035em;opacity:.75;margin:0 0 17px}
+.pitch-chat .wizard-foot{border-top:1px solid rgba(42,36,29,.16);padding-top:12px;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.pitch-chat .wizard-foot p{font:300 12px/1.75 var(--jp);opacity:.65;margin:0}
+.pitch-chat .wizard-surface{animation:wizard-step-in .24s cubic-bezier(.22,1,.36,1) both}
+.pitch-chat .consult-flow .stage-nav{animation:wizard-step-in .24s cubic-bezier(.22,1,.36,1) both}
+@keyframes wizard-step-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.pitch-chat .wizard-progress{margin-bottom:20px}.pitch-chat .consult-flow .composer{padding-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.pitch-chat .wizard-surface,.pitch-chat .consult-flow .stage-nav{animation:none}}
 </style></head>
 <body class="page pitch-chat">
 <div class="sb" aria-hidden="true"></div>
@@ -81,20 +95,16 @@
 </header>
 <main class="pf"><section class="light" id="consult">
 <h2>Consult<span class="sub">まずは、部屋の話から</span></h2>
-<div class="chat-layout">
- <section class="chat-shell" aria-label="NAUSの相談デモ">
-  <div class="chat-person"><span class="chat-badge" aria-hidden="true">NAUS</span><div><strong>NAUS Concierge</strong><small>原宿3LDK / NAUSが作ったテストケース</small></div></div>
-  <ol id="thread" class="thread" aria-live="polite" aria-relevant="additions" aria-label="相談の会話">
-   <li class="message"><span class="vh">NAUS：</span>NAUSへようこそ。間取り図をアップロードしてください。</li>
-  </ol>
-  <div class="composer cf" id="composer">
-   <span class="cf-label">FLOOR PLAN / テスト用の間取り</span>
+<div class="consult-flow cf">
+ <div class="cf-top wizard-progress"><span class="cf-count" id="flow-count">01 / 06</span><span class="cf-bar" id="flow-meter" role="progressbar" aria-label="相談の進み具合" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1"><span id="flow-meter-fill"></span></span></div>
+ <div class="composer cf" id="composer">
+   <span class="cf-label">FLOOR PLAN / 原宿3LDKのテストケース</span>
+   <h3 class="step-title" tabindex="-1">間取り図の確認</h3>
+   <p class="step-note">NAUSへようこそ。デモ用の間取り図を用意しました。</p>
    <figure class="pl-canvas pitch-plan-preview"><img src="/media/plans/harajuku-3ldk.jpg" alt="原宿3LDKのテスト用の間取り図" width="800" height="546" fetchpriority="high"></figure>
-   <p class="cf-privacy contact-note">原宿3LDKのテスト図面を用意しています。このデモでは画像のアップロードは不要です。</p>
    <div class="cf-nav"><button class="cf-next" type="button" data-start-plan>この間取り図で進む</button></div>
-  </div>
- </section>
- <div class="chat-foot"><button type="button" class="cf-back" id="reset">最初から試す</button><p>架空のやり取りです。実際のメッセージ送信・注文・保存はありません。</p></div>
+ </div>
+ <div class="wizard-foot"><button type="button" class="cf-back" id="reset" hidden>最初から試す</button><p>このテストケースでは、アップロード・送信・保存・課金は行いません。</p></div>
  <noscript><p>体験にはJavaScriptが必要です。<a href="/portfolio/">原宿の提案を見る</a></p></noscript>
 </div>
 </section></main>
@@ -125,9 +135,10 @@
         </div>
       </template>
 <script>
+
 (() => {
- const $=id=>document.getElementById(id), thread=$('thread'), composer=$('composer');
- const initialMessage=thread.firstElementChild.cloneNode(true), initialComposer=composer.innerHTML;
+ const $=id=>document.getElementById(id), composer=$('composer');
+ const initialComposer=composer.innerHTML;
 const traced={src:'/media/plans/harajuku-3ldk.jpg',rooms:[
  {name:'LDK',size:'約42.9帖',outline:'190,17 244,17 244,23 274,23 274,69 248,69 248,115 274,115 274,250 336,250 336,308 353,308 353,463 107,463 107,456 64,456 64,463 32,463'},
  {name:'寝室1（WICあり）',size:'約11.5帖',outline:'611,272 645,272 645,307 678,307 678,195 743,195 743,463 724,463 724,459 709,459 709,466 611,466'},
@@ -136,28 +147,45 @@ const traced={src:'/media/plans/harajuku-3ldk.jpg',rooms:[
 ]};
  const state={mode:'entry',rooms:[],taste:[],timing:'',budget:''};
  const el=(tag,words,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(words)n.textContent=words;return n};
- function message(text,visitor=false){
-  const li=el('li',null,'message'+(visitor?' is-visitor':'')+' is-new');li.append(el('span',visitor?'お客様：':'NAUS：','vh'),document.createTextNode(text));thread.append(li);return li;
+
+ const steps={entry:[1,'間取り図の確認'],rooms:[2,'コーディネートするお部屋'],taste:[3,'お好みのテイスト'],timing:[4,'家具を揃えたい時期'],budget:[5,'家具の予算'],contact:[6,'ご連絡先'],done:[6,'相談の受付が完了しました']};
+ const notes={rooms:'図面上、または部屋名から選べます。複数選択できます。',taste:'お好みの素材や雰囲気を選べます。',timing:'まだ決まっていなくても進めます。',budget:'未定のままでも進めます。',contact:'お名前と、メールアドレスまたはSMSを受け取れる電話番号を入力してください。',done:'実際のメールやSMSは送信されません。'};
+ function updateProgress(mode){
+   const n=steps[mode][0];$('flow-count').textContent=mode==='done'?'受付完了':String(n).padStart(2,'0')+' / 06';
+   $('flow-meter').setAttribute('aria-valuenow',String(n));
+   $('flow-meter-fill').style.setProperty('--p',String(n/6));
+   $('reset').hidden=mode==='entry';
  }
  function panel(mode,label,template){
-  state.mode=mode;composer.replaceChildren(el('span',label,'cf-label'));const p=el('div',null,'cf-step stage-in');
-  if(template)p.append($(template).content.cloneNode(true));composer.append(p);return p;
+   state.mode=mode;updateProgress(mode);
+   const surface=el('div',null,'wizard-surface');
+   const p=el('div',null,'cf-step');
+   const title=el('h3',steps[mode][1],'step-title');title.tabIndex=-1;
+   surface.append(el('span',label,'cf-label'),title,el('p',notes[mode],'step-note'));
+   if(template)p.append($(template).content.cloneNode(true));
+   surface.append(p);composer.replaceChildren(surface);return p;
  }
  function focusComposer(){
-  composer.scrollIntoView({block:state.mode==='rooms'?'start':'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  const target=composer.querySelector('[data-main-focus],button:not([disabled]),input');
-  if(target)target.focus({preventScroll:true});
+   const target=composer.querySelector('.step-title');if(target)target.focus({preventScroll:true});
+   $('flow-count').scrollIntoView({block:'nearest',behavior:'instant'});
+ }
+ function showEntry(){
+   state.mode='entry';composer.innerHTML=initialComposer;updateProgress('entry');focusComposer();
+ }
+ function backIn(nav){
+   const previous={rooms:showEntry,taste:()=>{state.mode='entry';setRoomSelection()},timing:chooseTaste,budget:chooseTiming,contact:chooseBudget}[state.mode];
+   if(previous){const back=el('button','戻る','cf-back');back.type='button';back.addEventListener('click',previous);nav.append(back);}
  }
  function next(words,fn,secondary){
-  const nav=el('div',null,'cf-nav stage-nav');
+  const nav=el('div',null,'cf-nav stage-nav');backIn(nav);
   const b=el('button',words,'cf-next');b.type='button';b.addEventListener('click',fn);
   if(secondary){const skip=el('button',secondary[0],'cf-back');skip.type='button';skip.addEventListener('click',secondary[1]);nav.append(skip)}
   nav.append(b);composer.append(nav);return b;
  }
  function setRoomSelection(){
   if(state.mode!=='entry')return;
-  message('原宿3LDKのテスト図面で進みます。',true);
-  message('コーディネートするお部屋を選択してください。図面の上から複数選べます。');
+  
+  
   const p=panel('rooms','FLOOR PLAN');
   const heading=el('div',null,'plan-head'),counter=el('output','0室を選択中');counter.setAttribute('aria-live','polite');heading.append(el('span','原宿 3LDK'),counter);
   const figure=el('div',null,'pl-canvas ready plan-trace'), img=el('img');img.src=traced.src;img.alt='原宿3LDKのテスト用間取り図';img.width=800;img.height=546;figure.append(img);
@@ -174,38 +202,40 @@ const traced={src:'/media/plans/harajuku-3ldk.jpg',rooms:[
    };
    b.addEventListener('click',toggle);mark.addEventListener('click',toggle);
    mark.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+   if(state.rooms.includes(room.name)){mark.classList.add('on');for(const x of [b,mark])x.setAttribute('aria-pressed','true')}
    map.append(mark);list.append(b);
   }
   p.append(heading,figure,list);
-  const confirm=next('選んだ部屋で進む',()=>{if(state.mode!=='rooms'||!state.rooms.length)return;message(state.rooms.join('、')+'をお願いします。',true);chooseTaste()});
-  confirm.disabled=true;focusComposer();
+  const confirm=next('選んだ部屋で進む',()=>{if(state.mode!=='rooms'||!state.rooms.length)return;chooseTaste()});
+  confirm.disabled=!state.rooms.length;counter.textContent=state.rooms.length+'室を選択中';focusComposer();
  }
  function chooseTaste(){
-  message('お好みの素材や雰囲気を選んでください。複数選べます。');
+  
   const p=panel('taste','YOUR TASTE / 素材と雰囲気','material-template');
   p.querySelector('.sw-grid')?.before(el('p','素材','cf-sub'));p.querySelector('.chips')?.before(el('p','雰囲気','cf-sub'));
   for(const b of p.querySelectorAll('[data-v]')){
-   b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const v=b.dataset.v;state.taste=state.taste.includes(v)?state.taste.filter(t=>t!==v):[...state.taste,v];b.setAttribute('aria-pressed',String(state.taste.includes(v)))});
+   b.setAttribute('aria-pressed',String(state.taste.includes(b.dataset.v)));b.addEventListener('click',()=>{const v=b.dataset.v;state.taste=state.taste.includes(v)?state.taste.filter(t=>t!==v):[...state.taste,v];b.setAttribute('aria-pressed',String(state.taste.includes(v)))});
   }
   function advance(skip=false){if(state.mode!=='taste')return;if(skip)state.taste=[];
-   message(state.taste.length?state.taste.join('・')+'が好みです。':'テイストはおまかせします。',true);chooseTiming();
+   chooseTiming();
   }
   next('この好みで進む',()=>advance(),['おまかせ',()=>advance(true)]);focusComposer();
  }
  function chooseTiming(){
-  message('家具を揃えたい時期はいつごろですか？');
+  
   const p=panel('timing','TIMING / ご希望の時期','timing-template');
-  for(const b of p.querySelectorAll('button[data-v]'))b.addEventListener('click',()=>{
-   if(state.mode!=='timing')return;state.timing=b.textContent.trim();message(state.timing+'です。',true);chooseBudget();
-  });
-  focusComposer();
+  for(const b of p.querySelectorAll('button[data-v]')){
+   b.setAttribute('aria-checked',String(state.timing===b.textContent.trim()));
+   b.addEventListener('click',()=>{if(state.mode!=='timing')return;state.timing=b.textContent.trim();chooseBudget();});
+  }
+  const nav=el('div',null,'cf-nav stage-nav');backIn(nav);composer.append(nav);focusComposer();
  }
  function chooseBudget(){
-  message('家具のご予算が決まっていれば、教えてください。');
+  
   const p=panel('budget','BUDGET / 家具の予算','range-template');p.querySelector('legend')?.remove();
   const input=p.querySelector('[type=range]'),out=p.querySelector('output'),unknown=p.querySelector('#cf-undecided');
   const scale=['300','500','700','1,000','1,500','2,000','2,500','3,000','3,500','4,000','4,000'];
-  let n=0,chosen=false;input.value='0';
+  const prior=scale.findIndex((v,i)=>v+(i===10?'万円以上':'万円')===state.budget);let n=Math.max(prior,0),chosen=prior>=0;input.value=String(n);
   function sync(){
    const value=chosen?scale[n]+(n===10?'万円以上':'万円'):'まだ決めていない';
    input.style.setProperty('--fill',(n*10)+'%');input.setAttribute('aria-valuetext',value);
@@ -216,10 +246,10 @@ const traced={src:'/media/plans/harajuku-3ldk.jpg',rooms:[
   input.addEventListener('input',()=>set(Number(input.value)));input.addEventListener('pointerdown',()=>{if(!chosen)set(Number(input.value))});
   for(const b of p.querySelectorAll('.cf-nudge'))b.addEventListener('click',()=>set(chosen?n+Number(b.dataset.d):n));
   unknown.addEventListener('click',()=>{chosen=false;sync()});sync();
-  next('連絡先へ進む',()=>{if(state.mode!=='budget')return;state.budget=input.getAttribute('aria-valuetext');message(chosen?'家具の予算は'+state.budget+'です。':'予算はまだ決まっていません。',true);contact()});focusComposer();
+  next('連絡先へ進む',()=>{if(state.mode!=='budget')return;state.budget=input.getAttribute('aria-valuetext');contact()});focusComposer();
  }
  function contact(){
-  message('承りました。連絡先を入力してください。');
+  
   const p=panel('contact','CONTACT / ご連絡先');
   const inputs={};
   for(const [id,label,type,placeholder] of [['display','お名前','text','例：原宿 太郎'],['address','メールアドレス','email','例：demo@example.invalid'],['number','電話番号（SMS）','tel','例：090-0000-0000']]){
@@ -237,11 +267,11 @@ const traced={src:'/media/plans/harajuku-3ldk.jpg',rooms:[
    if(email&&!inputs.address.checkValidity()){err.textContent='メールアドレスの形式をご確認ください。';inputs.address.focus();return;}
    if(number&&!/^\+?[0-9\s()-]{8,25}$/.test(number)){err.textContent='電話番号の形式をご確認ください。';inputs.number.focus();return;}
    for(const i of Object.values(inputs))i.value='';
-   message('連絡先を確認しました。',true);done();
+   done();
   });focusComposer();
  }
  function done(){
-  message('ご相談の受付が完了しました。デモのため、メールやSMSは送信されません。');
+  
   const p=panel('done','DEMO / 受付完了');p.append(el('p','ここから先は、後日プランが整った場面のデモです。','cf-privacy contact-note'));
   const link=el('a','デモ用提案ページに進む','pill demo-open main-cta');link.href='/pitch/invitation/';p.append(link);
   link.scrollIntoView({block:'nearest',behavior:'instant'});link.focus({preventScroll:true});
@@ -249,9 +279,10 @@ const traced={src:'/media/plans/harajuku-3ldk.jpg',rooms:[
  composer.addEventListener('click',e=>{if(e.target.closest('[data-start-plan]'))setRoomSelection()});
  $('reset').addEventListener('click',()=>{
   Object.assign(state,{mode:'entry',rooms:[],taste:[],timing:'',budget:''});
-  thread.replaceChildren(initialMessage.cloneNode(true));composer.innerHTML=initialComposer;$('consult').scrollIntoView({block:'start',behavior:'instant'});
-  const b=composer.querySelector('[data-start-plan]');b.focus({preventScroll:true});
+  composer.innerHTML=initialComposer;updateProgress('entry');$('consult').scrollIntoView({block:'start',behavior:'instant'});
+  const b=composer.querySelector('.step-title');b.focus({preventScroll:true});
  });
+updateProgress('entry');
 })();
 </script>
 </body></html>
