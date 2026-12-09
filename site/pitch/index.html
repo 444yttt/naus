@@ -44,7 +44,7 @@
 .pitch-chat .focus-note{scroll-margin-top:100px}
 .pitch-chat .message figure img[src*="harajuku-3ldk"]{max-height:300px}
 @media(max-width:520px){.pitch-chat #consult{padding-top:96px}.pitch-chat .message{max-width:94%}.pitch-chat .chat-foot{gap:8px 12px}.pitch-chat .composer .pl-samples{gap:12px}.pitch-chat .composer .pl-sample img{height:128px}}
-</style></head>
+.pitch-chat header .logo{font-size:22px;letter-spacing:.16em;line-height:1;width:auto;aspect-ratio:auto;background:none;-webkit-mask:none;mask:none}.pitch-chat .demo-open{display:table;margin-top:9px}.pitch-chat .message dl{margin-block:10px;grid-template-columns:8rem 1fr}.pitch-chat .message dt,.pitch-chat .message dd{padding:6px 0}.pitch-chat .receipt-note{font:300 13px/1.9 var(--jp);letter-spacing:.04em;opacity:.72}.pitch-chat .invite-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:30px}.pitch-chat .invite-actions a{display:inline-block;min-height:44px;padding:10px 20px}.pitch-chat .invite-actions .pill:not(.main-cta){background:transparent}.pitch-chat .main-cta{color:var(--cream);background:var(--ink);border-color:var(--ink)}.pitch-chat .invite-cg{max-height:650px;object-fit:contain}.pitch-chat .inv-dl{margin-top:22px}.pitch-chat #plan-demo{scroll-margin-top:90px;margin-top:clamp(50px,7vw,90px)}.pitch-chat #plan-demo h2{margin-bottom:32px}.pitch-chat #plan-demo .pair{margin-top:0}.pitch-chat #plan-demo .pair figure{margin-top:0}.pitch-chat #plan-demo .pair img{max-height:500px;object-fit:contain}.pitch-chat .demo-nav{margin:0 0 22px}</style></head>
 <body class="page pitch-chat">
 <div class="sb" aria-hidden="true"></div>
 <header class="bar" id="bar">
@@ -113,8 +113,7 @@
 (() => {
 const $=id=>document.getElementById(id), thread=$('thread'), composer=$('composer');
 const initial=thread.firstElementChild.cloneNode(true), initialChoices=composer.innerHTML;
-const state={rooms:[], plan:null, room:null, timing:null, budget:null, taste:[]};
-const assets='/media/portfolio/';
+const state={rooms:[], plan:null, room:null, timing:null, budget:null, taste:[],viewpoint:null};
     const room = (label, size, at, poly) => ({ label, size, at, poly });
     const sheet = (src, name, rooms) => ({ src, name, rooms });
     const SAMPLES = {
@@ -140,10 +139,7 @@ const query=n=>composer.querySelector(n);
 function message(text,visitor=false){
  const li=el('li',null,'message'+(visitor?' is-visitor':''));li.append(el('span',visitor?'お客様：':'NAUS：','vh'),document.createTextNode(text));thread.append(li);return li;
 }
-function attachment(li,src,alt,cap){
- const f=el('figure'),i=el('img');i.src=src;i.alt=alt;i.decoding='async';i.width=1086;i.height=1448;
- f.append(i,el('figcaption',cap));li.append(f);
-}
+
 function setMode(mode,label='YOUR REPLY'){
  composer.dataset.mode=mode;composer.replaceChildren(el('span',label,'cf-label'));
 }
@@ -151,7 +147,7 @@ function focusComposer(){
  const b=composer.querySelector('button, input');if(b)b.focus({preventScroll:true});
  composer.scrollIntoView({block:'nearest',behavior:'instant'});
 }
-const routeNames={view:'食卓からの見え方',order:'家具の発注',room:'相談する部屋から選ぶ',plan:'間取りから部屋を選ぶ',taste:'好みの素材を選ぶ',budget:'予算も伝える',dining:'ダイニングから見る',living:'リビングから見る',summary:'相談内容を確認する',home:'別の相談をする'};
+const routeNames={view:'食卓からの見え方',order:'家具の発注',room:'相談する部屋から選ぶ',plan:'間取りから部屋を選ぶ',taste:'好みの素材を選ぶ',budget:'予算も伝える',dining:'ダイニングから見る',living:'リビングから見る',summary:'相談をまとめる',home:'別の相談をする'};
 function choices(items,focus=true){
  setMode('choices');const c=el('div',null,'chips');
  for(const value of items){const b=el('button',routeNames[value], 'chip');b.type='button';b.dataset.action=value;c.append(b)}
@@ -207,7 +203,7 @@ function chooseRooms(){
  const confirm=addNav('選んだ部屋で続ける',()=>{
    if(!state.rooms.length)return;
    message(state.rooms.join('・')+'について相談したいです。',true);
-   message(state.rooms.includes('リビング・ダイニング')?'リビング・ダイニングなら、座る位置からの見え方をCGで確認できます。どちらから見ますか？':'選んだ部屋を相談範囲として控えました。CG見本のあるリビング・ダイニングも参考にできます。');
+   message(state.rooms.includes('リビング・ダイニング')?'リビング・ダイニングですね。提案に入れる視点も決めましょう。どこからの見え方が気になりますか？':'選んだ部屋を相談範囲に入れました。素材や予算も伝えられます。');
    choices(state.rooms.includes('リビング・ダイニング')?['dining','living','taste','summary']:['taste','budget','summary','dining']);
  });confirm.disabled=true;focusComposer();
 }
@@ -257,23 +253,25 @@ function showTaste(){
  }
  addNav('この好みで続ける',()=>{
   message(state.taste.length?state.taste.join('・')+'が好みです。':'素材や雰囲気はおまかせします。',true);
-  message('好みは相談メモにまとめます。原宿のCGは、あらかじめ用意した提案の見本です。');choices(['dining','plan','summary']);
+  message('選んだ内容を相談メモに入れました。');choices(['dining','plan','summary']);
  },()=>choices(['dining','plan','summary']));focusComposer();
 }
 function showView(kind){
  const dine=kind==='dining';
- const li=message(dine?'食卓からの視点です。手前の家具を透かすと、ソファとテレビの位置関係が分かります。':'リビング側からは、窓ぎわのソファとローテーブルの配置が見えます。');
- attachment(li,assets+(dine?'dining-to-living-seethrough.jpg?v=2':'living.jpg?v=2'),dine?'食卓からテレビまでの位置を示す原宿のCG':'窓ぎわのソファとローテーブルのCG',dine?'原宿3LDK・ダイニングから（透過表示）':'原宿3LDK・リビングから');
- choices([dine?'living':'dining','plan','order','summary']);
+ state.viewpoint=dine?'食卓からテレビの見え方':'リビングから窓ぎわの見え方';
+ message(state.viewpoint+'を提案で確認したいことに入れました。家具を置いたときの見え方は、提案ページで確認できます。');
+ choices(['summary','plan','order',dine?'living':'dining']);
 }
 function summarize(){
- const values=[['部屋',state.rooms.join('・')||state.room],['時期',state.timing],['予算',state.budget],['素材・雰囲気',state.taste.join('・')]].filter(x=>x[1]);
- const li=message(values.length?'ここまでの相談をまとめました。':'この会話で、部屋や時期を選ぶと相談内容をまとめられます。');
+ const values=[['部屋',state.rooms.join('・')||state.room],['時期',state.timing],['予算',state.budget],['素材・雰囲気',state.taste.join('・')],['確認したいこと',state.viewpoint]].filter(x=>x[1]);
+ const li=message(values.length?'ここまでの相談をまとめました。':'相談を終えました。');
  if(values.length){const d=el('dl');for(const [k,v] of values)d.append(el('dt',k),el('dd',v));li.append(d);}
+ const next=message('本番では、相談をもとにプランを作り、完成後に招待状をお送りします。ここでは用意してある招待状を開けます。');
+ const link=el('a','デモの招待状を開く','pill demo-open');link.href='/pitch/invitation/';next.append(link);
  choices(['view','plan','home']);
 }
 const act={
- view(){message('原宿のCGなら、食卓側とリビング側の両方を見比べられます。');choices(['dining','living','plan']);},
+ view(){message('図面だけでは分かりにくいところですね。提案で確かめたい視点を選んでください。');choices(['dining','living','plan']);},
  order(){message('ブランドをまたいだ発注もまとめて相談できます。まず、家具を揃えたい時期を教えてください。');dateChoice();},
  room(){message('整えたいお部屋を教えてください。');chooseRoom();},
  plan:startPlan,taste:showTaste,budget:showBudget,dining(){showView('dining')},living(){showView('living')},summary:summarize,
@@ -284,7 +282,7 @@ composer.addEventListener('click',e=>{
  message(b.textContent.trim(),true);act[b.dataset.action]();
 });
 $('reset').addEventListener('click',()=>{
- Object.assign(state,{rooms:[],plan:null,room:null,timing:null,budget:null,taste:[]});
+ Object.assign(state,{rooms:[],plan:null,room:null,timing:null,budget:null,taste:[],viewpoint:null});
  thread.replaceChildren(initial.cloneNode(true));composer.innerHTML=initialChoices;composer.dataset.mode='choices';
  composer.querySelector('button').focus({preventScroll:true});$('consult').scrollIntoView({block:'start',behavior:'instant'});
 });
