@@ -16,15 +16,15 @@
 <main class="wrap">
 <div class="intro"><p class="eyebrow">相談デモ / 原宿 3LDK</p><h1>この席から、どう見える？</h1><p>気になることを選ぶと、NAUSの提案の流れをたどれます。</p></div>
 <section class="split" aria-label="原宿の相談デモ">
-<figure class="scene"><img class="picture" id="scene" width="1086" height="1448" fetchpriority="high" src="https://naus.studio/media/portfolio/dining-to-living-furnished.jpg?v=2" alt="ダイニングテーブル越しに見えるテレビとリビングのCG"><figcaption id="caption">ダイニングからリビングへ · 家具を配置したCG</figcaption></figure>
+<figure class="scene"><img class="picture" id="scene" width="1086" height="1448" fetchpriority="high" src="https://naus.studio/media/portfolio/dining-to-living-seethrough.jpg?v=2" alt="手前のテーブルと椅子を透かし、テレビまでの位置関係を示したCG"><figcaption id="caption">ダイニングからリビングへ · 手前の家具を透過表示</figcaption></figure>
 <div class="chat">
 <h2>どんなことが気になりますか？</h2>
 <div class="choices" aria-label="質問を選ぶ"><button class="choice" type="button" data-topic="view" aria-pressed="true">食卓からテレビは見える？</button><button class="choice" type="button" data-topic="order" aria-pressed="false">家具の発注も頼める？</button></div>
 <div class="conversation" aria-live="polite" aria-atomic="true">
 <p class="bubble out"><span class="role">お客様</span><span id="question">夕食のとき、ダイニングからテレビって見えます？</span></p>
-<p class="bubble"><span class="role">NAUS</span><span id="answer">この席から見ると、テーブルの先にテレビが見えます。手前に家具が重なるので、透かした図でも位置関係を確認できます。</span></p>
+<p class="bubble"><span class="role">NAUS</span><span id="answer">この席から見ると、テーブルの先にソファとテレビが並びます。手前の家具を透かして位置関係を示した図です。リビング側からの見え方もご覧いただけます。</span></p>
 </div>
-<div class="actions" id="views" aria-label="表示するCGを切り替える"><button type="button" data-view="furnished" aria-pressed="true">家具を配置した状態</button><button type="button" data-view="see" aria-pressed="false">手前の家具を透かす</button></div>
+<div class="actions" id="views" aria-label="表示するCGを切り替える"><button type="button" data-view="furnished" aria-pressed="true">ダイニングから</button><button type="button" data-view="see" aria-pressed="false">リビングから</button></div>
 </div>
 </section>
 <footer class="foot"><a href="https://naus.studio/portfolio/">原宿のほかの視点も見る</a><p>やり取りのイメージです。実際のメッセージ送信や注文は行いません。</p></footer>
@@ -33,12 +33,12 @@
 (() => {
   const images='https://naus.studio/media/portfolio/';
   const views={
-    furnished:['dining-to-living-furnished.jpg?v=2','ダイニングテーブル越しに見えるテレビとリビングのCG','ダイニングからリビングへ · 家具を配置したCG'],
-    see:['dining-to-living-seethrough.jpg?v=2','手前のテーブルと椅子を透かし、ソファとテレビの位置関係を示したCG','ダイニングからリビングへ · 手前の家具を透過表示'],
+    furnished:['dining-to-living-seethrough.jpg?v=2','手前のテーブルと椅子を透かし、テレビまでの位置関係を示したCG','ダイニングからリビングへ · 手前の家具を透過表示'],
+    see:['living.jpg?v=2','窓ぎわに配置した白いソファと濃い色のローテーブルのCG','リビングから · ソファとローテーブルの配置'],
     rooms:['dining-kitchen-1200.jpg?v=2','原宿のダイニングとキッチンのCG','原宿3LDK · ダイニングとキッチンの提案CG']
   };
   const story={
-    view:['夕食のとき、ダイニングからテレビって見えます？','この席から見ると、テーブルの先にテレビが見えます。手前に家具が重なるので、透かした図でも位置関係を確認できます。','furnished'],
+    view:['夕食のとき、ダイニングからテレビって見えます？','この席から見ると、テーブルの先にソファとテレビが並びます。手前の家具を透かして位置関係を示した図です。リビング側からの見え方もご覧いただけます。','furnished'],
     order:['テーブルとソファ、別のブランドでもまとめて頼めますか？','はい。候補が決まったら、それぞれの見積もりと納期を確認します。搬入条件も先に確かめて、発注に進むか決めていただきます。','rooms']
   };
   const img=document.getElementById('scene'), cap=document.getElementById('caption');
