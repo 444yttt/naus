@@ -48,6 +48,30 @@
 .pitch-chat .contact-note{margin:12px 0;font:300 13px/1.9 var(--jp);letter-spacing:.04em}.pitch-chat .composer label{margin-bottom:16px}
 .pitch-chat #composer .pl-room-state{min-width:42px;text-align:right;font-size:11px}.pitch-chat a.main-cta{padding:11px 20px;border-radius:99px}
 @media(max-width:520px){.pitch-chat #consult{padding-top:78px}.pitch-chat #consult>h2{margin-bottom:22px}.pitch-chat .thread{padding:12px 0 15px}.pitch-chat .pitch-plan-preview img{max-height:155px}.pitch-chat .contact-note{margin:9px 0}}
+.pitch-chat:not(.standalone)>.bar{position:relative;inset:auto;mix-blend-mode:normal;color:var(--ink);background:var(--sand);padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:10px}
+.pitch-chat:not(.standalone) #consult{padding-top:clamp(48px,7vw,102px)}
+.pitch-chat #composer{scroll-margin-top:19px}
+.pitch-chat .message{--bubble-x:-6px;transform-origin:bottom left}
+.pitch-chat .message.is-visitor{--bubble-x:6px;transform-origin:bottom right}
+.pitch-chat .message.is-new{animation:naus-message-in .38s cubic-bezier(.22,1,.36,1) both}
+.pitch-chat .message.is-visitor.is-new{animation-duration:.26s}
+.pitch-chat .message.is-visitor.is-new+.message.is-new{animation-delay:.17s}
+.pitch-chat .composer .stage-in{animation:naus-stage-in .38s cubic-bezier(.22,1,.36,1) both}
+.pitch-chat .composer .stage-nav{animation:naus-stage-in .34s .15s cubic-bezier(.22,1,.36,1) both}
+@keyframes naus-message-in{from{opacity:0;transform:translate(var(--bubble-x),7px) scale(.965)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes naus-stage-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pitch-chat .plan-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 9px;font:400 12px/1.5 var(--jp);letter-spacing:.04em}
+.pitch-chat .plan-head output{font:300 12px/1.5 var(--jp);opacity:.74;white-space:nowrap}
+.pitch-chat .plan-trace{border-radius:5px;box-shadow:0 0 0 1px rgba(42,36,29,.14)}
+.pitch-chat .plan-trace .pl-mark{fill:rgba(118,101,79,.07);stroke:rgba(105,85,59,.44);stroke-width:1;stroke-linejoin:round;touch-action:manipulation;transition:fill .26s ease,stroke .26s ease,stroke-width .26s ease}
+.pitch-chat .plan-trace .pl-mark:hover,.pitch-chat .plan-trace .pl-mark:focus-visible{fill:rgba(118,101,79,.18);stroke:rgba(79,63,41,.83);stroke-width:1.35}
+.pitch-chat .plan-trace .pl-mark.on{fill:rgba(132,108,74,.28);stroke:#6d5437;stroke-width:1.65}
+.pitch-chat .plan-options{margin-top:14px;gap:8px}
+.pitch-chat .plan-options .chip{min-height:40px}
+.pitch-chat .plan-options .chip small{font-size:11px;opacity:.64;margin-left:.35em}
+.pitch-chat .plan-options .chip[aria-pressed=true]{font-weight:400}
+@media(max-width:520px){.pitch-chat:not(.standalone)>.bar{padding-top:calc(18px + env(safe-area-inset-top))}.pitch-chat:not(.standalone) #consult{padding-top:36px}.pitch-chat .plan-options .chip{padding:7px 10px;font-size:12px}.pitch-chat .plan-options .chip small{display:none}}
+@media(prefers-reduced-motion:reduce){.pitch-chat .message.is-new,.pitch-chat .composer .stage-in,.pitch-chat .composer .stage-nav{animation:none}.pitch-chat .plan-trace .pl-mark{transition:none}}
 </style></head>
 <body class="page pitch-chat">
 <div class="sb" aria-hidden="true"></div>
@@ -104,42 +128,28 @@
 (() => {
  const $=id=>document.getElementById(id), thread=$('thread'), composer=$('composer');
  const initialMessage=thread.firstElementChild.cloneNode(true), initialComposer=composer.innerHTML;
-const room = (label, size, at, poly) => ({ label, size, at, poly });
-    const sheet = (src, name, rooms) => ({ src, name, rooms });
-    const SAMPLES = {
-      'harajuku-3ldk': sheet('/media/plans/harajuku-3ldk.jpg', '原宿 3LDK', [
-        room('Living Dining', '約30.3帖', [.22, .64], [[.128, .432], [.118, .5], [.1, .56], [.088, .64], [.068, .72], [.048, .8], [.036, .855], [.44, .855], [.44, .555], [.38, .555], [.38, .488], [.348, .488], [.348, .432]]),
-        room('Kitchen', '約12.6帖', [.24, .3], [[.182, .18], [.296, .18], [.296, .32], [.348, .32], [.348, .432], [.128, .432], [.14, .37], [.155, .3], [.168, .23]]),
-        room('Bedroom 1（WICあり）', '約11.5帖', [.844, .72], [[.736, .555], [.958, .555], [.958, .855], [.736, .855]]),
-        room('Bedroom 2', '約8.7帖', [.518, .72], [[.448, .555], [.588, .555], [.588, .855], [.448, .855]]),
-        room('Bedroom 3', '約7.5帖', [.662, .72], [[.598, .555], [.726, .555], [.726, .855], [.598, .855]])
-      ]),
-      'harajuku-3ldk-tight': sheet('/media/plans/harajuku-3ldk-tight.jpg', '原宿 3LDK（別図）', [
-        room('Living Dining', '約30.3帖', [.22, .60], [[.148, .448], [.12, .53], [.092, .6], [.064, .67], [.036, .745], [.418, .745], [.418, .558], [.36, .558], [.36, .505], [.328, .505], [.328, .448]]),
-        room('Kitchen', '約12.6帖', [.245, .34], [[.18, .222], [.302, .222], [.302, .33], [.33, .33], [.33, .448], [.148, .448], [.158, .38], [.168, .3]]),
-        room('Bedroom 1（WICあり）', '約11.5帖', [.816, .655], [[.706, .558], [.94, .558], [.94, .745], [.706, .745]]),
-        room('Bedroom 2', '約8.7帖', [.493, .655], [[.42, .558], [.56, .558], [.56, .745], [.42, .745]]),
-        room('Bedroom 3', '約7.5帖', [.633, .655], [[.572, .558], [.694, .558], [.694, .745], [.572, .745]])
-      ])
-    };
-
-
+const traced={src:'/media/plans/harajuku-3ldk.jpg',rooms:[
+ {name:'LDK',size:'約42.9帖',outline:'190,17 244,17 244,23 274,23 274,69 248,69 248,115 274,115 274,250 336,250 336,308 353,308 353,463 107,463 107,456 64,456 64,463 32,463'},
+ {name:'寝室1（WICあり）',size:'約11.5帖',outline:'611,272 645,272 645,307 678,307 678,195 743,195 743,463 724,463 724,459 709,459 709,466 611,466'},
+ {name:'寝室2',size:'約8.7帖',outline:'361,315 421,315 421,311 486,311 486,466 361,466'},
+ {name:'寝室3',size:'約7.5帖',outline:'495,312 603,312 603,466 579,466 579,459 570,459 570,455 528,455 528,459 521,459 521,466 495,466'}
+]};
  const state={mode:'entry',rooms:[],taste:[],timing:'',budget:''};
  const el=(tag,words,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(words)n.textContent=words;return n};
  function message(text,visitor=false){
-  const li=el('li',null,'message'+(visitor?' is-visitor':''));li.append(el('span',visitor?'お客様：':'NAUS：','vh'),document.createTextNode(text));thread.append(li);return li;
+  const li=el('li',null,'message'+(visitor?' is-visitor':'')+' is-new');li.append(el('span',visitor?'お客様：':'NAUS：','vh'),document.createTextNode(text));thread.append(li);return li;
  }
  function panel(mode,label,template){
-  state.mode=mode;composer.replaceChildren(el('span',label,'cf-label'));const p=el('div',null,'cf-step');
+  state.mode=mode;composer.replaceChildren(el('span',label,'cf-label'));const p=el('div',null,'cf-step stage-in');
   if(template)p.append($(template).content.cloneNode(true));composer.append(p);return p;
  }
  function focusComposer(){
-  composer.scrollIntoView({block:'nearest',behavior:'instant'});
+  composer.scrollIntoView({block:state.mode==='rooms'?'start':'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   const target=composer.querySelector('[data-main-focus],button:not([disabled]),input');
   if(target)target.focus({preventScroll:true});
  }
  function next(words,fn,secondary){
-  const nav=el('div',null,'cf-nav');
+  const nav=el('div',null,'cf-nav stage-nav');
   const b=el('button',words,'cf-next');b.type='button';b.addEventListener('click',fn);
   if(secondary){const skip=el('button',secondary[0],'cf-back');skip.type='button';skip.addEventListener('click',secondary[1]);nav.append(skip)}
   nav.append(b);composer.append(nav);return b;
@@ -148,26 +158,25 @@ const room = (label, size, at, poly) => ({ label, size, at, poly });
   if(state.mode!=='entry')return;
   message('原宿3LDKのテスト図面で進みます。',true);
   message('コーディネートするお部屋を選択してください。図面の上から複数選べます。');
-  const data=SAMPLES['harajuku-3ldk'], p=panel('rooms','FLOOR PLAN / コーディネートするお部屋');
-  const figure=el('div',null,'pl-canvas ready'), img=el('img');img.src=data.src;img.alt='原宿3LDKのテスト用の間取り';img.width=800;img.height=546;figure.append(img);
+  const p=panel('rooms','FLOOR PLAN');
+  const heading=el('div',null,'plan-head'),counter=el('output','0室を選択中');counter.setAttribute('aria-live','polite');heading.append(el('span','原宿 3LDK'),counter);
+  const figure=el('div',null,'pl-canvas ready plan-trace'), img=el('img');img.src=traced.src;img.alt='原宿3LDKのテスト用間取り図';img.width=800;img.height=546;figure.append(img);
   const ns='http://www.w3.org/2000/svg', map=document.createElementNS(ns,'svg');map.classList.add('pl-map');
-  map.setAttribute('viewBox','0 0 1 1');map.setAttribute('preserveAspectRatio','none');map.setAttribute('role','group');map.setAttribute('aria-label','図面上で選択できる部屋');figure.append(map);
-  const list=el('ul',null,'pl-room-list');
-  const names=['リビング・ダイニング','キッチン','寝室1（WICあり）','寝室2','寝室3'];
-  for(const [index,room] of data.rooms.entries()){
-   const title=names[index], li=el('li'),b=el('button',null,'pl-room');b.type='button';b.setAttribute('aria-pressed','false');
-   b.append(el('span',title,'pl-room-name'),el('span',room.size,'pl-room-size'),el('span',null,'pl-room-state'));
-   const mark=document.createElementNS(ns,'polygon');mark.classList.add('pl-mark');mark.setAttribute('points',room.poly.map(pair=>pair.join(',')).join(' '));mark.setAttribute('tabindex','0');mark.setAttribute('role','button');mark.setAttribute('aria-pressed','false');mark.setAttribute('aria-label','図面上：'+title);
+  map.setAttribute('viewBox','0 0 800 546');map.setAttribute('preserveAspectRatio','none');map.setAttribute('role','group');map.setAttribute('aria-label','図面上で選択できる部屋');figure.append(map);
+  const list=el('div',null,'chips plan-options');list.setAttribute('role','group');list.setAttribute('aria-label','部屋名から選ぶ');
+  for(const room of traced.rooms){
+   const b=el('button',room.name,'chip');b.type='button';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',room.name);b.append(el('small',room.size));
+   const mark=document.createElementNS(ns,'polygon');mark.classList.add('pl-mark');mark.setAttribute('points',room.outline);mark.setAttribute('tabindex','0');mark.setAttribute('role','button');mark.setAttribute('aria-pressed','false');mark.setAttribute('aria-label','図面上：'+room.name);
    const toggle=()=>{
-    const selected=!state.rooms.includes(title);state.rooms=selected?[...state.rooms,title]:state.rooms.filter(x=>x!==title);
+    const selected=!state.rooms.includes(room.name);state.rooms=selected?[...state.rooms,room.name]:state.rooms.filter(x=>x!==room.name);
     for(const x of [b,mark])x.setAttribute('aria-pressed',String(selected));
-    li.classList.toggle('on',selected);mark.classList.toggle('on',selected);b.lastElementChild.textContent=selected?'選択中':'';confirm.disabled=!state.rooms.length;
+    mark.classList.toggle('on',selected);confirm.disabled=!state.rooms.length;counter.textContent=state.rooms.length+'室を選択中';
    };
    b.addEventListener('click',toggle);mark.addEventListener('click',toggle);
    mark.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
-   map.append(mark);li.append(b);list.append(li);
+   map.append(mark);list.append(b);
   }
-  p.append(figure,list);
+  p.append(heading,figure,list);
   const confirm=next('選んだ部屋で進む',()=>{if(state.mode!=='rooms'||!state.rooms.length)return;message(state.rooms.join('、')+'をお願いします。',true);chooseTaste()});
   confirm.disabled=true;focusComposer();
  }
