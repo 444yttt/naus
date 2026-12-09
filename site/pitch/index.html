@@ -272,7 +272,7 @@ const traced={src:'/media/plans/harajuku-3ldk.jpg',rooms:[
  }
  function done(){
   
-  const p=panel('done','DEMO / 受付完了');p.append(el('p','ここから先は、後日プランが整った場面のデモです。','cf-privacy contact-note'));
+  const p=panel('done','DEMO / 受付完了');p.append(el('p','ここから先は、後日プランが整った場面のデモです。決済はStripeのテストモードです。実際のカードは入力しないでください。','cf-privacy contact-note'));
   const link=el('a','デモ用提案ページに進む','pill demo-open main-cta');link.href='/pitch/invitation/';p.append(link);
   link.scrollIntoView({block:'nearest',behavior:'instant'});link.focus({preventScroll:true});
  }
