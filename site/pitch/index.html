@@ -1,157 +1,294 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,follow">
-<meta name="description" content="原宿3LDKのCGで、NAUSの家具相談を体験する。">
-<title>原宿3LDKの相談デモ | NAUS</title>
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,follow"><title>Consult | NAUS 原宿3LDKのテストケース</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&family=Elms+Sans:wght@100;300;400&family=Noto+Sans+JP:wght@100;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://naus.studio/style.css?v=40ac5b4385">
 <style>
-:root{color-scheme:light;--ink:#231815;--muted:#685f57;--paper:#faf8f3;--base:#eee9df;--line:#d5ccbf;--green:#313b33}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans",sans-serif;line-height:1.65}a{color:inherit}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #725b42;outline-offset:4px}.wrap{width:min(1080px,calc(100% - 48px));margin-inline:auto}.top{display:flex;justify-content:space-between;align-items:center;min-height:68px;border-bottom:1px solid var(--line);gap:12px}.wordmark{text-decoration:none;letter-spacing:.25em;font-size:24px;line-height:1}.top a:last-child{font-size:.875rem;text-underline-offset:4px}.intro{margin-block:40px 28px}.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.875rem;margin:0 0 .55rem}.intro h1{font-size:clamp(1.9rem,4.7vw,3.8rem);font-weight:500;line-height:1.18;letter-spacing:-.03em;margin:0 0 .65rem}.intro p:last-child{margin:0;color:var(--muted)}.split{display:grid;grid-template-columns:1.05fr .95fr;align-items:start;gap:clamp(20px,4vw,52px)}.scene{margin:0}.picture{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 49%;background:var(--base)}figcaption{margin-top:.6rem;color:var(--muted);font-size:.875rem}.chat{border-top:1px solid var(--ink);padding-top:.9rem;display:flex;flex-direction:column;gap:.75rem}.chat h2{margin:0;font-size:1rem;font-weight:600}.choice{background:none;color:var(--ink);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:.5rem .72rem;text-align:left;font-size:.93rem}.choices,.actions{display:flex;gap:.5rem;flex-wrap:wrap}.choice[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.conversation{display:grid;gap:.7rem}.bubble{margin:0;background:var(--base);border-radius:4px;padding:.7rem .85rem;max-width:94%;font-size:1rem;overflow-wrap:anywhere}.bubble.out{justify-self:end;background:#e6eae2}.role{font-size:.73rem;color:var(--muted);display:block;font-weight:650;letter-spacing:.06em}.actions button{font-size:.875rem;min-height:44px;border:1px solid var(--line);color:var(--ink);background:transparent;border-radius:4px;padding:.4rem .65rem}.actions button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 -2px var(--green)}.foot{border-top:1px solid var(--line);margin-top:38px;padding-block:18px 40px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}.foot a{font-size:.9rem;text-underline-offset:4px}.foot p{margin:0;color:var(--muted);font-size:.82rem}[hidden]{display:none!important}
-@media(max-width:690px){.wrap{width:calc(100% - 32px)}.top{min-height:56px}.intro{margin-block:25px 17px}.split{grid-template-columns:1fr;gap:19px}.scene{grid-row:2}.chat{gap:.58rem}.bubble{padding:.5rem .7rem}.picture{aspect-ratio:5/4}.foot{margin-top:25px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-.intake{border-block:1px solid var(--line);padding:1.1rem 0 1.4rem;margin-bottom:2rem}.welcome h2,.intake h2{line-height:1.3;margin:.2rem 0 .5rem;font-size:clamp(1.3rem,3vw,2rem);font-weight:500}.welcome p{color:var(--muted);margin:.5rem 0 1rem}.welcome-links,.intake-nav{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.primary,.secondary{min-height:44px;padding:.5rem .82rem;border-radius:3px;background:var(--green);color:white;border:1px solid var(--green)}.secondary{background:transparent;color:var(--ink);border-color:var(--line)}.counter{display:flex;align-items:center;gap:.65rem;font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);margin-bottom:.8rem}.counter progress{width:min(15rem,50vw);height:5px;accent-color:var(--green)}.intake-step{min-height:140px}.intake-step h2:focus,.intro h2:focus,#intake-welcome-title:focus{outline:none}.intake-step p{margin:.45rem 0 .8rem}.intake-nav{margin-top:1.2rem}.choice-grid{display:flex;flex-wrap:wrap;gap:.55rem;margin:.6rem 0}.budget-slider{width:min(100%,27rem);accent-color:var(--green);height:44px;display:block}.amount{font-variant-numeric:tabular-nums;font-size:1.55rem}.plan-fig{max-width:400px;position:relative;margin:.55rem 0}.plan-fig img{display:block;width:100%;height:auto;border:1px solid var(--line)}.testimonial{color:var(--muted);font-size:.9rem}.review-head{margin-bottom:1.25rem}.review-head h2{font-weight:500;font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .4rem}.review-head p{color:var(--muted);margin:0 0 .7rem}.brief{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin:.9rem 0}.brief div{border-top:1px solid var(--line);padding-top:.45rem}.brief dt{color:var(--muted);font-size:.84rem}.brief dd{margin:0;font-size:.95rem}.demo-ready{margin-top:1.15rem}
-@media(max-width:690px){.intake{padding-top:.85rem;margin-bottom:1.1rem}.intake-step{min-height:120px}.brief{grid-template-columns:1fr;gap:.35rem}.brief div{display:grid;grid-template-columns:6rem 1fr;align-items:start}.choice-grid .choice{flex:1 1 43%}}
-</style>
-</head>
-<body>
-<header class="wrap top"><a href="https://naus.studio/" class="wordmark" aria-label="NAUS 公式サイト">NAUS</a><a href="https://naus.studio/portfolio/">原宿の提案を見る</a></header>
-<main class="wrap">
-<div class="intro"><p class="eyebrow">NAUSのテストケース / 原宿 3LDK</p><h1>この席から、どう見える？</h1><p>NAUSが作った架空の相談で、受付から家具提案までを体験できます。</p></div>
-<section class="intake" aria-label="相談フォームのテストケース">
- <div class="welcome" id="intake-welcome">
-  <h2 id="intake-welcome-title" tabindex="-1">相談フォームを試す</h2>
-  <p>実際の相談フォームと同じ7ステップを、原宿3LDKのサンプルでたどれます。個人情報は不要です。</p>
-  <div class="welcome-links"><button type="button" class="primary" id="intake-start">サンプルで相談を始める</button><button type="button" class="secondary" id="intake-skip">相談後の提案を先に見る</button></div>
- </div>
- <div id="intake-wizard" hidden>
-  <div class="counter"><span id="intake-count"></span><progress id="intake-progress" max="7" value="1" aria-label="相談の進み具合"></progress></div>
-  <div class="intake-step" id="intake-step"></div>
-  <nav class="intake-nav" aria-label="相談の操作"><button type="button" class="secondary" id="intake-back">前へ</button><button type="button" class="primary" id="intake-next">次へ</button></nav>
- </div>
-</section>
-<div id="intake-result" hidden>
- <div class="review-head">
-  <p class="eyebrow">原宿3LDK / テストケース</p>
-  <h2 id="intake-review-title" tabindex="-1">相談内容と、提案の見本</h2>
-  <dl class="brief"><div><dt>お部屋</dt><dd id="brief-room"></dd></div><div><dt>希望時期</dt><dd id="brief-timing"></dd></div><div><dt>家具の予算</dt><dd id="brief-budget"></dd></div><div><dt>間取り図</dt><dd id="brief-plan"></dd></div><div><dt>素材と雰囲気</dt><dd id="brief-taste"></dd></div><div><dt>気になること</dt><dd id="brief-story"></dd></div></dl>
-  <p>原宿のCGはあらかじめ用意した見本です。選択内容に応じて生成するわけではありません。</p>
- </div>
-<section class="split" aria-label="原宿の相談デモ">
-<figure class="scene"><img class="picture" id="scene" width="1086" height="1448" fetchpriority="high" src="https://naus.studio/media/portfolio/dining-to-living-seethrough.jpg?v=2" alt="手前のテーブルと椅子を透かし、テレビまでの位置関係を示したCG"><figcaption id="caption">ダイニングからリビングへ · 手前の家具を透過表示</figcaption></figure>
-<div class="chat">
-<h2>どんなことが気になりますか？</h2>
-<div class="choices" aria-label="質問を選ぶ"><button class="choice" type="button" data-topic="view" aria-pressed="true">食卓からテレビは見える？</button><button class="choice" type="button" data-topic="order" aria-pressed="false">家具の発注も頼める？</button></div>
-<div class="conversation" aria-live="polite" aria-atomic="true">
-<p class="bubble out"><span class="role">お客様</span><span id="question">夕食のとき、ダイニングからテレビって見えます？</span></p>
-<p class="bubble"><span class="role">NAUS</span><span id="answer">この席から見ると、テーブルの先にソファとテレビが並びます。手前の家具を透かして位置関係を示した図です。リビング側からの見え方もご覧いただけます。</span></p>
+[hidden]{display:none!important}.pitch-chat .sb{background:var(--sand)}.pitch-chat main{padding:0}
+.pitch-chat #consult{padding-top:clamp(100px,13vw,154px);padding-bottom:clamp(60px,8vw,112px)}
+.pitch-chat #consult>h2{margin-bottom:clamp(28px,4.5vw,64px)}
+.pitch-chat .chat-layout{width:100%;max-width:660px}
+.pitch-chat .chat-shell{border-block:1px solid rgba(42,36,29,.24);padding:14px 0 0}
+.pitch-chat .chat-person{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+.pitch-chat .chat-badge{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--cream);font-size:10px;letter-spacing:.1em}
+.pitch-chat .chat-person strong{display:block;font-weight:400;letter-spacing:.12em;font-size:14px}
+.pitch-chat .chat-person small{display:block;font:300 11px/1.8 var(--jp);opacity:.65}
+.pitch-chat .thread{list-style:none;display:grid;gap:12px;padding:16px 0 22px;border-top:1px solid rgba(42,36,29,.13)}
+.pitch-chat .message{position:relative;max-width:min(88%,540px);padding:10px 15px;color:var(--ink);background:#e3ddd2;border-radius:17px 17px 17px 5px;justify-self:start;font:300 15px/1.8 var(--jp);letter-spacing:.025em;overflow-wrap:anywhere}
+.pitch-chat .message.is-visitor{justify-self:end;background:var(--ink);color:var(--cream);border-radius:17px 17px 5px 17px}
+.pitch-chat .message strong{font-weight:400}
+.pitch-chat .message figure{margin:10px 0 2px}
+.pitch-chat .message figure img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;object-position:center;background:#d6cdbd;border-radius:10px}
+.pitch-chat .message figcaption{margin-top:6px;font:300 11px/1.6 var(--jp);opacity:.8}
+.pitch-chat .composer{border-top:1px solid rgba(42,36,29,.17);padding:16px 0 18px;scroll-margin-top:80px;max-width:100%}
+.pitch-chat .composer .cf-step legend{margin-bottom:14px}
+.pitch-chat .composer .cf-nav{justify-content:flex-end;gap:12px;margin-top:12px}
+.pitch-chat .composer .cf-amount{margin-top:16px}
+.pitch-chat .composer .sw-grid+.chips{margin-top:22px}
+.pitch-chat .composer .cf-choices{padding:0 4px}
+.pitch-chat .composer .cf-label{margin-bottom:10px}
+.pitch-chat .composer button{min-height:44px}
+.pitch-chat .composer .sw{min-width:0}.pitch-chat .composer .sw img{height:auto}
+.pitch-chat .composer .cf-ends,.pitch-chat .composer .cf-ends span{min-width:0}
+.pitch-chat .composer .pl-samples{margin-top:4px}
+.pitch-chat .chat-foot{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:15px}
+.pitch-chat .chat-foot p{margin:0;font:300 12px/1.75 var(--jp);opacity:.67}
+.pitch-chat .chat-foot button{min-height:44px}
+.pitch-chat button:focus-visible,.pitch-chat a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.pitch-chat .focus-note{scroll-margin-top:100px}
+.pitch-chat .message figure img[src*="harajuku-3ldk"]{max-height:300px}
+@media(max-width:520px){.pitch-chat #consult{padding-top:96px}.pitch-chat .message{max-width:94%}.pitch-chat .chat-foot{gap:8px 12px}.pitch-chat .composer .pl-samples{gap:12px}.pitch-chat .composer .pl-sample img{height:128px}}
+</style></head>
+<body class="page pitch-chat">
+<div class="sb" aria-hidden="true"></div>
+<header class="bar" id="bar">
+  <a class="logo" href="/" aria-label="NAUS">NAUS</a>
+  <a class="pill" href="/portfolio/">Portfolio</a>
+</header>
+<main class="pf"><section class="light" id="consult">
+<h2>Consult<span class="sub">まずは、部屋の話から</span></h2>
+<div class="chat-layout">
+ <section class="chat-shell" aria-label="NAUSの相談デモ">
+  <div class="chat-person"><span class="chat-badge" aria-hidden="true">NAUS</span><div><strong>NAUS Concierge</strong><small>原宿3LDK / NAUSが作ったテストケース</small></div></div>
+  <ol id="thread" class="thread" aria-live="polite" aria-relevant="additions" aria-label="相談の会話">
+   <li class="message"><span class="vh">NAUS：</span>こんにちは。原宿3LDKを例に、家具の相談を体験できます。どこから話しましょうか？</li>
+  </ol>
+  <div class="composer cf" id="composer"><span class="cf-label">YOUR REPLY</span><div class="chips">
+   <button type="button" class="chip" data-action="view">食卓からの見え方</button><button type="button" class="chip" data-action="order">家具の発注</button><button type="button" class="chip" data-action="room">相談する部屋から選ぶ</button>
+  </div></div>
+ </section>
+ <div class="chat-foot"><button type="button" class="cf-back" id="reset">最初から試す</button><p>架空のやり取りです。実際のメッセージ送信・注文・保存はありません。</p></div>
+ <noscript><p>体験にはJavaScriptが必要です。<a href="/portfolio/">原宿の提案を見る</a></p></noscript>
 </div>
-<div class="actions" id="views" aria-label="表示するCGを切り替える"><button type="button" data-view="furnished" aria-pressed="true">ダイニングから</button><button type="button" data-view="see" aria-pressed="false">リビングから</button></div>
-</div>
-</section>
-<div class="demo-ready"><button type="button" class="secondary" id="intake-reset">最初の画面に戻る</button></div>
-</div>
-<footer class="foot"><a href="https://naus.studio/portfolio/">原宿のほかの視点も見る</a><p>会話はテストケース用に作成したものです。実際のメッセージ送信や注文は行いません。</p></footer>
-</main>
+</section></main>
+<footer class="foot">
+  <nav><a href="/service/">Service</a><a href="/faq/">FAQ</a><a href="/portfolio/">Portfolio</a><a href="/#consult">Consult</a></nav>
+  <span>© NAUS</span>
+</footer>
+<template id="range-template">
+        <legend><span class="cf-label">BUDGET</span>家具のご予算</legend>
+        <output class="cf-amount" id="cf-amount" aria-live="off"><span class="cf-dash">—</span></output>
+        <div class="cf-slider">
+          <button type="button" class="cf-nudge" data-d="-1" aria-label="一段階下げる">−</button>
+          <input type="range" id="cf-range" min="0" max="10" step="1" value="0" aria-label="家具のご予算">
+          <button type="button" class="cf-nudge" data-d="1" aria-label="一段階上げる">+</button>
+        </div>
+        <div class="cf-ends"><span>300万円</span><span>4,000万円以上</span></div>
+        <button type="button" class="cf-undecided" id="cf-undecided">まだ決めていない</button>
+      </template>
+<template id="material-template"><div class="sw-grid" data-key="materials"><button type="button" class="sw" aria-pressed="false" data-v="ウォールナット"><img src="/media/swatch/walnut.jpg" alt="" loading="lazy" width="180" height="180"><span><em>Walnut</em>ウォールナット</span></button><button type="button" class="sw" aria-pressed="false" data-v="オーク"><img src="/media/swatch/oak.jpg" alt="" loading="lazy" width="180" height="180"><span><em>Oak</em>オーク</span></button><button type="button" class="sw" aria-pressed="false" data-v="ブラックレザー"><img src="/media/swatch/black-leather.jpg" alt="" loading="lazy" width="180" height="180"><span><em>Black leather</em>ブラックレザー</span></button><button type="button" class="sw" aria-pressed="false" data-v="キャメルレザー"><img src="/media/swatch/camel-leather.jpg" alt="" loading="lazy" width="180" height="180"><span><em>Camel leather</em>キャメルレザー</span></button><button type="button" class="sw" aria-pressed="false" data-v="リネン"><img src="/media/swatch/linen.jpg" alt="" loading="lazy" width="180" height="180"><span><em>Linen</em>リネン</span></button><button type="button" class="sw" aria-pressed="false" data-v="ブークレ"><img src="/media/swatch/boucle.jpg" alt="" loading="lazy" width="180" height="180"><span><em>Bouclé</em>ブークレ</span></button><button type="button" class="sw" aria-pressed="false" data-v="トラバーチン"><img src="/media/swatch/travertine.jpg" alt="" loading="lazy" width="180" height="180"><span><em>Travertine</em>トラバーチン</span></button><button type="button" class="sw" aria-pressed="false" data-v="真鍮"><img src="/media/swatch/brass.jpg" alt="" loading="lazy" width="180" height="180"><span><em>Brass</em>真鍮</span></button><button type="button" class="sw" aria-pressed="false" data-v="スチール"><img src="/media/swatch/steel.jpg" alt="" loading="lazy" width="180" height="180"><span><em>Steel</em>スチール</span></button></div><div class="chips" data-key="styles"><button type="button" class="chip" aria-pressed="false" data-v="ミニマル">ミニマル</button><button type="button" class="chip" aria-pressed="false" data-v="モダン">モダン</button><button type="button" class="chip" aria-pressed="false" data-v="ヴィンテージ">ヴィンテージ</button><button type="button" class="chip" aria-pressed="false" data-v="北欧">北欧</button><button type="button" class="chip" aria-pressed="false" data-v="和">和</button><button type="button" class="chip" aria-pressed="false" data-v="ナチュラル">ナチュラル</button><button type="button" class="chip" aria-pressed="false" data-v="ラグジュアリー">ラグジュアリー</button><button type="button" class="chip" aria-pressed="false" data-v="インダストリアル">インダストリアル</button></div></template>
+<template id="plan-template"><div class="pl-samples">
+              <button type="button" class="pl-sample" data-sample="harajuku-3ldk">
+                <img src="/media/plans/harajuku-3ldk.jpg" alt="" width="800" height="546" draggable="false">
+                <span>原宿 3LDK<small>LDKと3つの寝室</small></span>
+              </button>
+              <button type="button" class="pl-sample" data-sample="harajuku-3ldk-tight">
+                <img src="/media/plans/harajuku-3ldk-tight.jpg" alt="" width="450" height="400" draggable="false">
+                <span>原宿 3LDK（別図）<small>LDKと3つの寝室</small></span>
+              </button>
+            </div></template>
+<template id="room-template">
+        <div class="cf-choices" role="radiogroup">
+          <button type="button" role="radio" data-v="住まい全体"><i></i>住まい全体</button>
+          <button type="button" role="radio" data-v="リビング・ダイニング"><i></i>リビング・ダイニング</button>
+          <button type="button" role="radio" data-v="寝室・書斎"><i></i>寝室・書斎</button>
+          <button type="button" role="radio" data-v="その他・未定"><i></i>その他・未定</button>
+        </div>
+      </template>
+<template id="timing-template">
+        <div class="cf-choices" role="radiogroup">
+          <button type="button" role="radio" data-v="3か月以内"><i></i>3か月以内</button>
+          <button type="button" role="radio" data-v="半年以内"><i></i>半年以内</button>
+          <button type="button" role="radio" data-v="1年以内"><i></i>1年以内</button>
+          <button type="button" role="radio" data-v="未定"><i></i>まだ決まっていない</button>
+        </div>
+      </template>
 <script>
 (() => {
-  const images='https://naus.studio/media/portfolio/';
-  const views={
-    furnished:['dining-to-living-seethrough.jpg?v=2','手前のテーブルと椅子を透かし、テレビまでの位置関係を示したCG','ダイニングからリビングへ · 手前の家具を透過表示'],
-    see:['living.jpg?v=2','窓ぎわに配置した白いソファと濃い色のローテーブルのCG','リビングから · ソファとローテーブルの配置'],
-    rooms:['dining-kitchen-1200.jpg?v=2','原宿のダイニングとキッチンのCG','原宿3LDK · ダイニングとキッチンの提案CG']
-  };
-  const story={
-    view:['夕食のとき、ダイニングからテレビって見えます？','この席から見ると、テーブルの先にソファとテレビが並びます。手前の家具を透かして位置関係を示した図です。リビング側からの見え方もご覧いただけます。','furnished'],
-    order:['テーブルとソファ、別のブランドでもまとめて頼めますか？','はい。候補が決まったら、それぞれの見積もりと納期を確認します。搬入条件も先に確かめて、発注に進むか決めていただきます。','rooms']
-  };
-  const img=document.getElementById('scene'), cap=document.getElementById('caption');
-  function renderView(key) {
-    const [file,alt,caption]=views[key];
-    img.src=images+file;img.alt=alt;cap.textContent=caption;
-    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===key)));
-  }
-  document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>{
-    const t=b.dataset.topic,[q,a,v]=story[t];
-    document.querySelectorAll('[data-topic]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-    document.getElementById('question').textContent=q;
-    document.getElementById('answer').textContent=a;
-    document.getElementById('views').hidden=t!=='view';
-    renderView(v);
-  }));
-  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>renderView(b.dataset.view)));
+const $=id=>document.getElementById(id), thread=$('thread'), composer=$('composer');
+const initial=thread.firstElementChild.cloneNode(true), initialChoices=composer.innerHTML;
+const state={rooms:[], plan:null, room:null, timing:null, budget:null, taste:[]};
+const assets='/media/portfolio/';
+    const room = (label, size, at, poly) => ({ label, size, at, poly });
+    const sheet = (src, name, rooms) => ({ src, name, rooms });
+    const SAMPLES = {
+      'harajuku-3ldk': sheet('/media/plans/harajuku-3ldk.jpg', '原宿 3LDK', [
+        room('Living Dining', '約30.3帖', [.22, .64], [[.128, .432], [.118, .5], [.1, .56], [.088, .64], [.068, .72], [.048, .8], [.036, .855], [.44, .855], [.44, .555], [.38, .555], [.38, .488], [.348, .488], [.348, .432]]),
+        room('Kitchen', '約12.6帖', [.24, .3], [[.182, .18], [.296, .18], [.296, .32], [.348, .32], [.348, .432], [.128, .432], [.14, .37], [.155, .3], [.168, .23]]),
+        room('Bedroom 1（WICあり）', '約11.5帖', [.844, .72], [[.736, .555], [.958, .555], [.958, .855], [.736, .855]]),
+        room('Bedroom 2', '約8.7帖', [.518, .72], [[.448, .555], [.588, .555], [.588, .855], [.448, .855]]),
+        room('Bedroom 3', '約7.5帖', [.662, .72], [[.598, .555], [.726, .555], [.726, .855], [.598, .855]])
+      ]),
+      'harajuku-3ldk-tight': sheet('/media/plans/harajuku-3ldk-tight.jpg', '原宿 3LDK（別図）', [
+        room('Living Dining', '約30.3帖', [.22, .60], [[.148, .448], [.12, .53], [.092, .6], [.064, .67], [.036, .745], [.418, .745], [.418, .558], [.36, .558], [.36, .505], [.328, .505], [.328, .448]]),
+        room('Kitchen', '約12.6帖', [.245, .34], [[.18, .222], [.302, .222], [.302, .33], [.33, .33], [.33, .448], [.148, .448], [.158, .38], [.168, .3]]),
+        room('Bedroom 1（WICあり）', '約11.5帖', [.816, .655], [[.706, .558], [.94, .558], [.94, .745], [.706, .745]]),
+        room('Bedroom 2', '約8.7帖', [.493, .655], [[.42, .558], [.56, .558], [.56, .745], [.42, .745]]),
+        room('Bedroom 3', '約7.5帖', [.633, .655], [[.572, .558], [.694, .558], [.694, .745], [.572, .745]])
+      ])
+    };
 
-  const $ = id => document.getElementById(id);
-  const wizard=$('intake-wizard'), welcome=$('intake-welcome'), result=$('intake-result'), shell=wizard.closest('.intake'), body=$('intake-step');
-  const sample={room:'リビング・ダイニング',timing:'3か月以内',budget:5,plan:true,taste:['ウォールナット','リネン','モダン'],story:['ダイニングからのテレビの見え方','納期をそろえたい']};
-  const labels=['整えたいお部屋','家具を揃えたい時期','家具の予算','間取り図と、気になる場所','惹かれる素材と雰囲気','気になっていること','連絡先'];
-  const prices=['300万円','500万円','700万円','1,000万円','1,500万円','2,000万円','2,500万円','3,000万円','3,500万円','4,000万円','4,000万円以上'];
-  const selectValues=[
-    ['住まい全体','リビング・ダイニング','寝室・書斎','その他・未定'],
-    ['3か月以内','半年以内','1年以内','まだ決まっていない'],
-    null,null,['ウォールナット','オーク','リネン','ブークレ','ミニマル','モダン','ナチュラル'],
-    ['ダイニングからのテレビの見え方','搬入できるか不安','納期をそろえたい','今ある家具も活かしたい','照明やカーテンも相談したい']
-  ];
-  const newSample=()=>({...sample,taste:[...sample.taste],story:[...sample.story]});
-  const budgetText=n=>n<0?'まだ決めていない':prices[n];
-  let caseData=newSample(),step=0;
-  const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n};
-  const showButtonGroup=(key,vals,multi=false)=>{
-    const group=el('div',null,'choice-grid');
-    const paint=()=>{for(const b of group.children)b.setAttribute('aria-pressed',String(multi?caseData[key].includes(b.textContent):caseData[key]===b.textContent))};
-    for(const val of vals){
-      const button=el('button',val,'choice');button.type='button';
-      button.addEventListener('click',()=>{
-        if(multi){const v=caseData[key];caseData[key]=v.includes(val)?v.filter(x=>x!==val):[...v,val]}
-        else caseData[key]=val;
-        paint();
-      });group.append(button);
-    }
-    body.append(group);paint();
-  };
-  const focusHeading=h=>h.focus({preventScroll:true});
-  function renderStep(){
-    $('intake-count').textContent=String(step+1).padStart(2,'0')+' / 07';
-    $('intake-progress').value=step+1;
-    $('intake-back').textContent=step===0?'最初の画面へ':'前へ';
-    $('intake-next').textContent=step===6?'送信せず提案を見る':'次へ';
-    body.replaceChildren();
-    const h=el('h2',labels[step]);h.tabIndex=-1;body.append(h);
-    if(step===0||step===1) showButtonGroup(step===0?'room':'timing',selectValues[step]);
-    if(step===2){
-      const out=el('output',budgetText(caseData.budget),'amount');out.setAttribute('for','demo-budget');
-      const range=el('input',null,'budget-slider');range.id='demo-budget';range.type='range';range.min='0';range.max='10';range.step='1';range.value=String(Math.max(0,caseData.budget));range.setAttribute('aria-label','家具の予算');range.setAttribute('aria-valuetext',out.textContent);
-      const unknown=el('button','まだ決めていない','secondary');unknown.type='button';
-      const sync=()=>{out.textContent=budgetText(caseData.budget);range.setAttribute('aria-valuetext',out.textContent);unknown.setAttribute('aria-pressed',String(caseData.budget<0))};
-      range.addEventListener('input',()=>{caseData.budget=Number(range.value);sync()});
-      unknown.addEventListener('click',()=>{caseData.budget=-1;sync()});
-      body.append(out,range,unknown);sync();
-    }
-    if(step===3){
-      const figure=el('figure',null,'plan-fig');const image=el('img');image.src='https://naus.studio/media/plans/harajuku-3ldk.jpg';image.alt='原宿3LDKのサンプル間取り図';image.width=800;image.height=546;figure.append(image,el('figcaption','サンプルの関心箇所：ダイニング'));
-      const b=el('button',null,'secondary');b.type='button';
-      const paint=()=>{b.textContent=caseData.plan?'間取り図を使わない':'サンプル間取り図を使う';figure.hidden=!caseData.plan};
-      b.addEventListener('click',()=>{caseData.plan=!caseData.plan;paint()});
-      body.append(figure,b,el('p','本番では、ご自身の間取り図に印を付けられます。ここでは画像をアップロードしません。','testimonial'));paint();
-    }
-    if(step===4||step===5)showButtonGroup(step===4?'taste':'story',selectValues[step],true);
-    if(step===6)body.append(el('p','本番はお名前とメールアドレスを入力する画面です。デモでは入力せず進みます。','testimonial'));
-    focusHeading(h);
-  }
-  function begin(){
-    step=0;caseData=newSample();result.hidden=true;shell.hidden=false;welcome.hidden=true;wizard.hidden=false;renderStep();
-  }
-  function showResult(){
-    $('brief-room').textContent=caseData.room;$('brief-timing').textContent=caseData.timing;$('brief-budget').textContent=budgetText(caseData.budget);
-    $('brief-plan').textContent=caseData.plan?'原宿のサンプル（ダイニング）':'なし';
-    $('brief-taste').textContent=caseData.taste.join('・')||'指定なし';$('brief-story').textContent=caseData.story.join('／')||'指定なし';
-    wizard.hidden=true;shell.hidden=true;result.hidden=false;focusHeading($('intake-review-title'));
-  }
-  $('intake-start').addEventListener('click',begin);
-  $('intake-skip').addEventListener('click',()=>{caseData=newSample();showResult()});
-  $('intake-back').addEventListener('click',()=>{if(step>0){step--;renderStep();}else{wizard.hidden=true;welcome.hidden=false;focusHeading($('intake-welcome-title'));}});
-  $('intake-next').addEventListener('click',()=>{if(step<6){step++;renderStep()}else showResult()});
-  $('intake-reset').addEventListener('click',()=>{caseData=newSample();result.hidden=true;wizard.hidden=true;welcome.hidden=false;shell.hidden=false;focusHeading($('intake-welcome-title'));});
+const plans=Object.fromEntries(Object.entries(SAMPLES).map(([id, entry])=>[id, entry.src]));
+const el=(tag,words,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(words)n.textContent=words;return n};
+const query=n=>composer.querySelector(n);
+function message(text,visitor=false){
+ const li=el('li',null,'message'+(visitor?' is-visitor':''));li.append(el('span',visitor?'お客様：':'NAUS：','vh'),document.createTextNode(text));thread.append(li);return li;
+}
+function attachment(li,src,alt,cap){
+ const f=el('figure'),i=el('img');i.src=src;i.alt=alt;i.decoding='async';i.width=1086;i.height=1448;
+ f.append(i,el('figcaption',cap));li.append(f);
+}
+function setMode(mode,label='YOUR REPLY'){
+ composer.dataset.mode=mode;composer.replaceChildren(el('span',label,'cf-label'));
+}
+function focusComposer(){
+ const b=composer.querySelector('button, input');if(b)b.focus({preventScroll:true});
+ composer.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+const routeNames={view:'食卓からの見え方',order:'家具の発注',room:'相談する部屋から選ぶ',plan:'間取りから部屋を選ぶ',taste:'好みの素材を選ぶ',budget:'予算も伝える',dining:'ダイニングから見る',living:'リビングから見る',summary:'相談内容を確認する',home:'別の相談をする'};
+function choices(items,focus=true){
+ setMode('choices');const c=el('div',null,'chips');
+ for(const value of items){const b=el('button',routeNames[value], 'chip');b.type='button';b.dataset.action=value;c.append(b)}
+ composer.append(c);if(focus)focusComposer();
+}
+function region(template,label){
+ setMode(template.split('-')[0],label);const panel=el('div',null,'cf-step');
+ panel.append($(template).content.cloneNode(true));composer.append(panel);return panel;
+}
+function addNav(words,fn,back){
+ const nav=el('div',null,'cf-nav'), b=el('button',words,'cf-next');b.type='button';b.addEventListener('click',fn);
+ if(back){const skip=el('button','スキップ','cf-back');skip.type='button';skip.addEventListener('click',back);nav.append(skip)}nav.append(b);composer.append(nav);return b;
+}
+function startPlan(){
+ message('テスト用の間取りを用意しました。図面を選ぶと、相談する部屋を指定できます。');
+ const panel=region('plan-template','FLOOR PLAN / テスト用の間取り');
+ panel.querySelectorAll('[data-sample]').forEach(btn=>btn.addEventListener('click',()=>{
+   const id=btn.dataset.sample;if(!Object.hasOwn(plans,id))return;
+   state.plan=id;state.rooms=[];message('原宿3LDKのサンプル図面を選びました。',true);
+   chooseRooms();
+ }));
+ addNav('間取りなしで続ける',()=>choices(['view','order','taste']));focusComposer();
+}
+function chooseRooms(){
+ setMode('plan-rooms','FLOOR PLAN / 相談する部屋を選ぶ');
+ const data=SAMPLES[state.plan];
+ const figure=el('div',null,'pl-canvas ready');const img=el('img');img.src=data.src;img.alt=data.name+'のテスト用の間取り';
+ if(state.plan.endsWith('-tight')){img.width=450;img.height=400}else{img.width=800;img.height=546}
+ figure.append(img);
+ const ns='http://www.w3.org/2000/svg', map=document.createElementNS(ns,'svg');map.classList.add('pl-map');
+ map.setAttribute('viewBox','0 0 1 1');map.setAttribute('preserveAspectRatio','none');map.setAttribute('role','group');map.setAttribute('aria-label','図面上で選択できる部屋');
+ figure.append(map);
+ const list=el('ul',null,'pl-room-list');
+ for(const room of data.rooms){
+   const li=el('li'),b=el('button',null,'pl-room');b.type='button';b.setAttribute('aria-pressed','false');
+   const title=room.label==='Living Dining'?'リビング・ダイニング':room.label==='Kitchen'?'キッチン':room.label;
+   b.append(el('span',title,'pl-room-name'),el('span',room.size,'pl-room-size'),el('span',null,'pl-room-state'));
+   const mark=document.createElementNS(ns,'polygon');mark.classList.add('pl-mark');mark.setAttribute('points',room.poly.map(pair=>pair.join(',')).join(' '));mark.setAttribute('tabindex','0');mark.setAttribute('role','button');mark.setAttribute('aria-pressed','false');mark.setAttribute('aria-label','図面上：'+title);
+   const toggle=()=>{
+     const selected=!state.rooms.includes(title);
+     state.rooms=selected?[...state.rooms,title]:state.rooms.filter(x=>x!==title);
+     for(const x of [b,mark])x.setAttribute('aria-pressed',String(selected));
+     li.classList.toggle('on',selected);mark.classList.toggle('on',selected);
+     b.lastElementChild.textContent=selected?'選択中':'';confirm.disabled=!state.rooms.length;
+   };
+   b.addEventListener('click',toggle);mark.addEventListener('click',toggle);
+   mark.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+   map.append(mark);li.append(b);list.append(li);
+ }
+ const group=el('div',null,'pl-rooms');group.append(el('div','依頼範囲','pl-rooms-h'),el('div','図面を見ながら、相談する部屋を選んでください。','pl-rooms-note'),list);
+ const swap=el('button','別のテスト図面を選ぶ','pl-change');swap.type='button';swap.addEventListener('click',startPlan);
+ composer.append(figure,group,swap);
+ const confirm=addNav('選んだ部屋で続ける',()=>{
+   if(!state.rooms.length)return;
+   message(state.rooms.join('・')+'について相談したいです。',true);
+   message(state.rooms.includes('リビング・ダイニング')?'リビング・ダイニングなら、座る位置からの見え方をCGで確認できます。どちらから見ますか？':'選んだ部屋を相談範囲として控えました。CG見本のあるリビング・ダイニングも参考にできます。');
+   choices(state.rooms.includes('リビング・ダイニング')?['dining','living','taste','summary']:['taste','budget','summary','dining']);
+ });confirm.disabled=true;focusComposer();
+}
+function radioChoice(name,key,fn){
+ const group=region(name,key==='timing'?'TIMING':'YOUR SPACE').querySelector('.cf-choices');
+ const options=[...group.querySelectorAll('button')];group.setAttribute('aria-label',key==='timing'?'家具を揃えたい時期':'整えたいお部屋');
+ for(const [i,b] of options.entries()){
+   b.addEventListener('click',()=>{b.setAttribute('aria-checked','true');state[key]=b.dataset.v;message(b.textContent.trim(),true);fn()});
+   b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();options[(i+k+options.length)%options.length].focus()}});
+ }focusComposer();
+}
+function dateChoice(){
+ radioChoice('timing-template','timing',()=>{
+  message(state.timing==='未定'?'時期が未定なら、候補ごとに納期の違いを見てから決められます。家具の予算があれば先に教えてください。':'希望時期に合わせ、ブランドごとの納期と搬入条件を確認する流れです。家具の予算があれば先に教えてください。');
+  showBudget();
+ });
+}
+function chooseRoom(){
+ radioChoice('room-template','room',()=>{
+  message(state.room==='リビング・ダイニング'?'リビング・ダイニングですね。間取りから範囲を指定することも、食卓からの見え方を先に見ることもできます。':'承知しました。テスト用の間取りがあるので、部屋を選ぶところから試せます。');
+  choices(state.room==='リビング・ダイニング'?['plan','dining','taste']:['plan','taste','budget']);
+ });
+}
+function showBudget(){
+ const p=region('range-template','BUDGET / 家具の予算');p.querySelector('legend')?.remove();
+ const r=p.querySelector('[type=range]'), out=p.querySelector('output'), unknown=p.querySelector('#cf-undecided');
+ const scale=['300','500','700','1,000','1,500','2,000','2,500','3,000','3,500','4,000','4,000'];
+ let n=5, open=false;r.value=String(n);
+ const paint=()=>{
+   const value=open?'まだ決めていない':scale[n]+(n===10?'万円以上':'万円');
+   r.style.setProperty('--fill',(n*10)+'%');r.setAttribute('aria-valuetext',value);out.setAttribute('aria-label',value);
+   out.replaceChildren(el('span',open?'—':scale[n],open?'cf-dash':null));
+   if(!open)out.append(el('span',n===10?'万円以上':'万円','cf-unit'));
+   unknown.setAttribute('aria-pressed',String(open));
+ };
+ const reply=()=>{state.budget=open?'未定':r.getAttribute('aria-valuetext');message('家具の予算は'+state.budget+'です。',true);message('ありがとうございます。このケースでは、予算と時期をもとに候補の見積もり・納期を確認します。');choices(['taste','plan','summary','dining']);};
+ r.addEventListener('input',()=>{n=Number(r.value);open=false;paint()});unknown.addEventListener('click',()=>{open=true;paint()});
+ p.querySelectorAll('.cf-nudge').forEach(b=>b.addEventListener('click',()=>{n=Math.max(0,Math.min(10,n+Number(b.dataset.d)));r.value=String(n);open=false;paint()}));
+ paint();addNav('この予算で続ける',()=>choices(['taste','plan','summary','dining']));focusComposer();
+}
+function showTaste(){
+ message('お好みの素材や雰囲気があれば選んでください。複数選べます。');
+ const panel=region('material-template','YOUR TASTE');
+ for(const b of panel.querySelectorAll('[data-v]')){
+  b.setAttribute('aria-pressed',String(state.taste.includes(b.dataset.v)));
+  b.addEventListener('click',()=>{const t=b.dataset.v;state.taste=state.taste.includes(t)?state.taste.filter(x=>x!==t):[...state.taste,t];b.setAttribute('aria-pressed',String(state.taste.includes(t)))});
+ }
+ addNav('この好みで続ける',()=>{
+  message(state.taste.length?state.taste.join('・')+'が好みです。':'素材や雰囲気はおまかせします。',true);
+  message('好みは相談メモにまとめます。原宿のCGは、あらかじめ用意した提案の見本です。');choices(['dining','plan','summary']);
+ },()=>choices(['dining','plan','summary']));focusComposer();
+}
+function showView(kind){
+ const dine=kind==='dining';
+ const li=message(dine?'食卓からの視点です。手前の家具を透かすと、ソファとテレビの位置関係が分かります。':'リビング側からは、窓ぎわのソファとローテーブルの配置が見えます。');
+ attachment(li,assets+(dine?'dining-to-living-seethrough.jpg?v=2':'living.jpg?v=2'),dine?'食卓からテレビまでの位置を示す原宿のCG':'窓ぎわのソファとローテーブルのCG',dine?'原宿3LDK・ダイニングから（透過表示）':'原宿3LDK・リビングから');
+ choices([dine?'living':'dining','plan','order','summary']);
+}
+function summarize(){
+ const values=[['部屋',state.rooms.join('・')||state.room],['時期',state.timing],['予算',state.budget],['素材・雰囲気',state.taste.join('・')]].filter(x=>x[1]);
+ const li=message(values.length?'ここまでの相談をまとめました。':'この会話で、部屋や時期を選ぶと相談内容をまとめられます。');
+ if(values.length){const d=el('dl');for(const [k,v] of values)d.append(el('dt',k),el('dd',v));li.append(d);}
+ choices(['view','plan','home']);
+}
+const act={
+ view(){message('原宿のCGなら、食卓側とリビング側の両方を見比べられます。');choices(['dining','living','plan']);},
+ order(){message('ブランドをまたいだ発注もまとめて相談できます。まず、家具を揃えたい時期を教えてください。');dateChoice();},
+ room(){message('整えたいお部屋を教えてください。');chooseRoom();},
+ plan:startPlan,taste:showTaste,budget:showBudget,dining(){showView('dining')},living(){showView('living')},summary:summarize,
+ home(){message('次は何を相談しましょうか？');choices(['view','order','room','plan']);}
+};
+composer.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');if(!b||!Object.hasOwn(act,b.dataset.action))return;
+ message(b.textContent.trim(),true);act[b.dataset.action]();
+});
+$('reset').addEventListener('click',()=>{
+ Object.assign(state,{rooms:[],plan:null,room:null,timing:null,budget:null,taste:[]});
+ thread.replaceChildren(initial.cloneNode(true));composer.innerHTML=initialChoices;composer.dataset.mode='choices';
+ composer.querySelector('button').focus({preventScroll:true});$('consult').scrollIntoView({block:'start',behavior:'instant'});
+});
 })();
+
 </script>
-</body>
-</html>
+</body></html>
