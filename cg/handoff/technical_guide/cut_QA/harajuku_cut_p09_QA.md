@@ -1,15 +1,36 @@
+---
+document: 原宿3LDK 写真合成CG カット別Q&A
+cut: p09
+cut_description: TV側からバルコニー側の角（鋭角コーナー D0）を見る LDK
+source_photo: "[release] handoff_dataset/images/photos/p09.jpg (3024x4032, Display P3)"
+final_version: Z7（カメラ・光・合成式は Z と同一。違いは家具のみ）
+repository: github.com/444yttt/naus
+branch: codex/harajuku-3d-handoff-z
+this_file: cg/handoff/technical_guide/cut_QA/harajuku_cut_p09_QA.md
+written: 2026-12-15
+---
+
 # 原宿 p09：判断と実ファイルの引き継ぎ（Q&A）
 
-対象は、成功したカットとして **p09**（TV 側からバルコニー側の角を見る写真、3024×4032）です。
-各回答は次の3つに分けて書きます。
+この文書は、成功したカット **p09** について、次の4点を答えたものです。
 
-- **【実際】**：実際にやったこと
-- **【推奨】**：次にやるならこうする、という提案
-- **【不明】**：記録がなくて分からないこと
+1. 座標変換と最終カメラ
+2. 固定点・捨てた点・検証点と許容誤差
+3. 壁際の家具が写真では離れて見えた場合の判断
+4. 遮蔽・接地影・窓への映り込みを個別に確認するためのパス
 
-ファイルの場所の書き方：
-- `D/` = `cg/handoff/codex-2026-11-04-Z/handoff_dataset/`（ブランチ codex/harajuku-3d-handoff-z）
-- 「release」= GitHub Release `harajuku-cg-handoff-z-2026-11-04` の `Claude_handoff_project.zip.001–003`（2.9 GB、sha256 は `release_parts.json`）。`restore_release.py` で展開します。
+各回答は **【実際】**（実際にやったこと）、**【推奨】**（次にやるならこうする）、**【不明】**（記録がない）に分けています。
+
+## ファイルの場所の表記（このフォルダの全ファイルで共通）
+
+| 表記 | 意味 |
+|---|---|
+| `[repo] パス` | GitHub 444yttt/naus のブランチ `codex/harajuku-3d-handoff-z` 上の、リポジトリ直下からのパス |
+| `[release] handoff_dataset/パス` | GitHub Release `harajuku-cg-handoff-z-2026-11-04` の分割 zip `Claude_handoff_project.zip.001–003` を結合・展開した中のパス（2.9 GB。sha256 は `[repo] cg/handoff/codex-2026-11-04-Z/release_parts.json`、展開は同じフォルダの `restore_release.py`） |
+| `[images] パス` | 同じリポジトリのブランチ `harajuku-cg-images` 上のパス |
+| `[消失]` | どこにも残っていない |
+
+`[release]` の `handoff_dataset/` と `[repo] cg/handoff/codex-2026-11-04-Z/handoff_dataset/` は、スクリプトと小さな JSON が同じ内容です。画像・EXR・.blend は `[release]` にしかありません。
 
 ---
 
@@ -19,12 +40,12 @@
 
 | 段階 | 画像 | 座標の関係 | ファイル |
 |---|---|---|---|
-| 元写真 | 3024×4032、Display P3 の JPEG | 基準 | release：`images/photos/p09.jpg` |
-| ICC 変換 | 3024×4032、sRGB PNG | **恒等**（色だけ変換。画素位置は同じ） | release：`images/photos_srgb/p09.png`（`D/photo_colour_V.py`） |
-| 歪み補正 | なし（k1=k2=0）。レンズ検査の残差は RMS 2.12 px | 恒等 | `D/photo_lens_check.py` の出力（再実行して一致） |
+| 元写真 | 3024×4032、Display P3 の JPEG | 基準 | [release] `handoff_dataset/images/photos/p09.jpg` |
+| ICC 変換 | 3024×4032、sRGB PNG | **恒等**（色だけ変換。画素位置は同じ） | [release] `handoff_dataset/images/photos_srgb/p09.png`（`[repo] cg/handoff/codex-2026-11-04-Z/handoff_dataset/photo_colour_V.py`） |
+| 歪み補正 | なし（k1=k2=0）。レンズ検査の残差は RMS 2.12 px | 恒等 | [repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/photo_lens_check.py` の出力（再実行して一致） |
 | 手で打つ点の作業座標 | 1368×1824 に縮小した画像 | **native = 作業座標 × 3024/1368（= 2.210526）を縦横とも**（縦横比が同じなので一様） | 制御点・マスク・レンズ検査の線分はすべてこの座標で書かれている |
-| 前景レンダー | 3024×4032（100%）。Blender の border は x 0–1、y 0–0.60（下端から）、crop なし | 恒等。描画されるのは画像の行 1613–4031。実際に α>0 になったのは行 2188–4031 | release：`out_Z/p09_full_foreground.png`、`p09_full_passes0001.exr` |
-| 空室・反射・AO のパス | 1512×2016（50%） | ×2 で拡大（`cv2.resize` INTER_LINEAR）して 3024×4032 に戻す | release：`out_Z/p09_background_passes0001.exr` ほか（④） |
+| 前景レンダー | 3024×4032（100%）。Blender の border は x 0–1、y 0–0.60（下端から）、crop なし | 恒等。描画されるのは画像の行 1613–4031。実際に α>0 になったのは行 2188–4031 | [release] `handoff_dataset/out_Z/p09_full_foreground.png`、`p09_full_passes0001.exr` |
+| 空室・反射・AO のパス | 1512×2016（50%） | ×2 で拡大（`cv2.resize` INTER_LINEAR）して 3024×4032 に戻す | [release] `handoff_dataset/out_Z/p09_background_passes0001.exr` ほか（④） |
 
 画素座標と光線の変換式（ピンホール、歪みなし）：
 
@@ -34,7 +55,7 @@ q = R · (X − C);   u = f · q_x / q_z + 1512;   v = f · q_y / q_z + 2016
 
 ### 【実際】最終カメラ（Z から Z7 まで同じ値）
 
-- 実ファイル：`D/out_Z/p09_camera.json`（リポジトリにあります）。
+- 実ファイル：[repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/out_Z/p09_camera.json`（リポジトリにあります）。
 - `out_Z2`、`out_Z4`、`out_Z5`、`out_Z7` の `p09_camera.json` も同じ値でした（f と C を比べて確認）。
 
 ```
@@ -47,8 +68,8 @@ k1 = k2 = 0           window_height_m = 2.486115036375903      revision = "T"
 ```
 
 - Blender のカメラ：lens 21.42469597 mm、sensor 36 mm（HORIZONTAL）、shift (0, 0)、clip 0.03–200 m。
-- 実ファイル：release の `out_Z/p09_photo_scene.blend`。読み出した値は [`data/scene_p09.json`](data/scene_p09.json)。
-- 報告値と Blender の投影が一致するかは `D/camera_projection_consistency_Z2.py` で確認しています。許容 0.05 px で、assert により PASS が条件です。ただしこれは**内部の整合性の確認**で、建築に対する精度の確認ではありません。
+- 実ファイル：[release] `handoff_dataset/out_Z/p09_photo_scene.blend`。読み出した値は [repo] `cg/handoff/technical_guide/data/scene_p09.json`。
+- 報告値と Blender の投影が一致するかは [repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/camera_projection_consistency_Z2.py` で確認しています。許容 0.05 px で、assert により PASS が条件です。ただしこれは**内部の整合性の確認**で、建築に対する精度の確認ではありません。
 
 ### 【推奨】
 
@@ -63,7 +84,7 @@ k1 = k2 = 0           window_height_m = 2.486115036375903      revision = "T"
 ### 【実際】採用した制御点（6点、すべて当てはめに使用）
 
 - 3D 座標は間取りのラスタから読んだ値です。world = ((px−24)/35.2, (473−py)/35.2)。窓の番号は鋭角の角 D0 から数え、**最初の短い1枚も数えます**。
-- 実ファイル：`D/photo_architecture_T.py`（obs の p09 行）、`D/out_Z/p09_camera.json` の `architecture_controls`、`D/out_Z/camera_fit_Z.json`。
+- 実ファイル：[repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/photo_architecture_T.py`（obs の p09 行）、[repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/out_Z/p09_camera.json` の `architecture_controls`、[repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/out_Z/camera_fit_Z.json`。
 
 | 点 | 3D [m] | 画像（1368 基準） | 画像（native） | 残差（1368 基準 / native） |
 |---|---|---|---|---|
@@ -87,7 +108,7 @@ k1 = k2 = 0           window_height_m = 2.486115036375903      revision = "T"
 
 | 内容 | 理由 | 根拠 |
 |---|---|---|
-| S 段階の床の基準点 p09 (847, 1046)（1368 基準）→ T で (865, 1050) を D0 足元として使用 | T で窓を「鋭角の角から、最初の短い1枚も含めて」数え直した。**p09 について個別の理由は記録がない【不明】**。台帳にある同じ数え直しの例は、u2 の最初の柱を D1 → D2、p01 の中央を D3 に直したもの | `D/photo_calibrate.py` 90行目、`D/out/photo_geometry_T/PHOTO_RANGE_REGISTER.md` |
+| S 段階の床の基準点 p09 (847, 1046)（1368 基準）→ T で (865, 1050) を D0 足元として使用 | T で窓を「鋭角の角から、最初の短い1枚も含めて」数え直した。**p09 について個別の理由は記録がない【不明】**。台帳にある同じ数え直しの例は、u2 の最初の柱を D1 → D2、p01 の中央を D3 に直したもの | [repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/photo_calibrate.py` 90行目、[repo] [release] `handoff_dataset/out/photo_geometry_T/PHOTO_RANGE_REGISTER.md`（写し：[repo] `cg/handoff/technical_guide/data/cut_evidence/PHOTO_RANGE_REGISTER.md`） |
 | 床の模様の自動照合（`photo_floor_matching_T.py`、`floor_matches.json`） | 「一致が乏しく、床の反射を拾う組もあった」ため、位置を決める根拠には使わない | 同上の台帳 |
 
 ### 【実際】当てはめに使わなかった検証点と許容誤差
@@ -117,11 +138,12 @@ k1 = k2 = 0           window_height_m = 2.486115036375903      revision = "T"
 
 | 起きたこと | 直したもの | 判断の根拠 | ファイル |
 |---|---|---|---|
-| テーブルの短辺とアイランドの間に 417 mm の隙間（ユーザーは接触を指示） | **家具の配置**（モデルの位置）。回転 0.375°＋移動 (0.094, 0.411) m で、隙間は 2 mm になった | 建築とカメラは変えない（"unchanged architecture"）。隙間は 3D の最近接距離で測った | `D/acceptance_results_Z2.json` 項目1、`report_Z2.md` |
-| 廊下側の代理物 Hall_return が TV 壁の端を誤って隠していた | **遮蔽の代理物**（カメラから外した） | 「実際の建具は写真が持っている。確認できていない代理物で遮蔽しない」 | `D/photo_render_V.py` 80–83行目 |
-| p13 のキッチン天板を四角形にしていた（実際は五角形） | **建築の寸法・形状**（T で五角形に戻した） | 間取りと写真の折れ点が合わない | `PHOTO_RANGE_REGISTER.md` |
+| テーブルの短辺とアイランドの間に 417 mm の隙間（ユーザーは接触を指示） | **家具の配置**（モデルの位置）。回転 0.375°＋移動 (0.094, 0.411) m で、隙間は 2 mm になった | 建築とカメラは変えない（"unchanged architecture"）。隙間は 3D の最近接距離で測った | [repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/acceptance_results_Z2.json` 項目1、`report_Z2.md` |
+| 写真の上でテーブルとアイランドの間が大きく開いて見えた（U 段階の記録） | **カメラの対応点**（T 段階で u2/p01 の窓の柱を1本先にずらしていたのを U で撤回） | 「写真上で大きく開いていた隙間はカメラ推定の不整合」。キッチン手前の角も使うと、T の仮説では誤差が大きくなった | [release] `handoff_dataset/out/photo_geometry_U/NEW_PHOTO_REGISTER.md`（写し：[repo] `cg/handoff/technical_guide/data/cut_evidence/U_NEW_PHOTO_REGISTER.md`） |
+| 廊下側の代理物 Hall_return が TV 壁の端を誤って隠していた | **遮蔽の代理物**（カメラから外した） | 「実際の建具は写真が持っている。確認できていない代理物で遮蔽しない」 | [repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/photo_render_V.py` 80–83行目 |
+| p13 のキッチン天板を四角形にしていた（実際は五角形） | **建築の寸法・形状**（T で五角形に戻した） | 間取りと写真の折れ点が合わない | [release] `handoff_dataset/out/photo_geometry_T/PHOTO_RANGE_REGISTER.md`（写し：[repo] `cg/handoff/technical_guide/data/cut_evidence/PHOTO_RANGE_REGISTER.md`） |
 | u2 の柱の番号違い | **カメラの対応点**（数え直して再当てはめ） | 窓の枚数を数えると合わない | 同上 |
-| u2 で家具の端が床マスクの外に 8.2 / 9.8 px はみ出した | **何も直さず**、許容 10 px を設定（測ったあとに設定したことを明記） | u2 のカメラ RMS 18.2 px より小さい誤差は、マスクを直す理由にならない | `D/contact_tolerance_Z2.json` |
+| u2 で家具の端が床マスクの外に 8.2 / 9.8 px はみ出した | **何も直さず**、許容 10 px を設定（測ったあとに設定したことを明記） | u2 のカメラ RMS 18.2 px より小さい誤差は、マスクを直す理由にならない | [repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/contact_tolerance_Z2.json` |
 
 全体を通した方針（台帳に記載）：**「画像ごとの見栄えで家具を動かさない」**。家具の配置は全視点で共通です。
 
@@ -145,15 +167,15 @@ k1 = k2 = 0           window_height_m = 2.486115036375903      revision = "T"
 
 | 目的 | パス / マスク | 設定 | 保存場所 |
 |---|---|---|---|
-| **遮蔽**（既存の建築の後ろの家具） | 前景の α。カメラから見える Shadow Catcher（LDK_floor、TV_back_wall、Kitchen_wall、Kitchen_top_wall、Kitchen_wall_counter、Existing_island_plan_proxy）が、後ろの家具を α=0 で隠す。家具どうしの遮蔽はレンダーで自動的に処理される。**別の遮蔽マスクは作っていない** | 100%、24 spp、adaptive 0.02、OIDN | release：`out_Z/p09_full_foreground.png`（16bit、straight α）、`p09_full_alpha.png`、EXR の IndexOB / IndexMA / Position（**合成では使っていない**）。分解：`layers_p09_Z/06a_mask_furniture_alpha.png` |
-| 落ち影 | 前景の Shadow Catcher ÷ 空室の Shadow Catcher | 空室は 50%、8 spp（最小 4）。base<0.05 は 1、clip 0–4、受け面マスクの中だけ | `p09_full_passes0001.exr`、`p09_background_passes0001.exr` → `layers_p09_Z/04*` |
-| **接地影** | AO（距離 0.10 m、32 サンプル）÷ 空室 AO | 50%。家具ありは 24 spp、空室は 8 spp。empty>0.05 のところだけ割る。係数 0.70 × 受け面 | `p09_full_contact_AO_passes0001.exr`、`p09_full_contact_AO_empty_passes0001.exr` → `layers_p09_Z/03*`、受け面 `06c` |
-| 床への映り込み | 5パス（furniture、opacity、environment、environment_occluded、white_reference） | 50%。48 / 40 / 48 / 48 / 8 spp | `p09_full_floor_reflection_*_passes0001.exr`、`p09_full_reflection_unprem(.exr/_agx.png)`、`p09_full_reflection_fit.json` → `layers_p09_Z/05*`、`06b`、`06d`、`06e` |
+| **遮蔽**（既存の建築の後ろの家具） | 前景の α。カメラから見える Shadow Catcher（LDK_floor、TV_back_wall、Kitchen_wall、Kitchen_top_wall、Kitchen_wall_counter、Existing_island_plan_proxy）が、後ろの家具を α=0 で隠す。家具どうしの遮蔽はレンダーで自動的に処理される。**別の遮蔽マスクは作っていない** | 100%、24 spp、adaptive 0.02、OIDN | [release] `handoff_dataset/out_Z/p09_full_foreground.png`（16bit、straight α）、`p09_full_alpha.png`、EXR の IndexOB / IndexMA / Position（**合成では使っていない**）。分解：[images] `layers_p09_Z/06a_mask_furniture_alpha.png` |
+| 落ち影 | 前景の Shadow Catcher ÷ 空室の Shadow Catcher | 空室は 50%、8 spp（最小 4）。base<0.05 は 1、clip 0–4、受け面マスクの中だけ | [release] `handoff_dataset/out_Z/p09_full_passes0001.exr`、`handoff_dataset/out_Z/p09_background_passes0001.exr` → [images] `layers_p09_Z/04*` |
+| **接地影** | AO（距離 0.10 m、32 サンプル）÷ 空室 AO | 50%。家具ありは 24 spp、空室は 8 spp。empty>0.05 のところだけ割る。係数 0.70 × 受け面 | [release] `handoff_dataset/out_Z/p09_full_contact_AO_passes0001.exr`、`handoff_dataset/out_Z/p09_full_contact_AO_empty_passes0001.exr` → [images] `layers_p09_Z/03*`、受け面 `06c` |
+| 床への映り込み | 5パス（furniture、opacity、environment、environment_occluded、white_reference） | 50%。48 / 40 / 48 / 48 / 8 spp | [release] `handoff_dataset/out_Z/p09_full_floor_reflection_*_passes0001.exr`、`handoff_dataset/out_Z/p09_full_reflection_unprem(.exr/_agx.png)`、`handoff_dataset/out_Z/p09_full_reflection_fit.json` → [images] `layers_p09_Z/05*`、`06b`、`06d`、`06e` |
 | **窓（ガラス）への映り込み** | **作っていない**。窓ガラスはモデル化しておらず、窓の部分は写真の画素のまま（効果マスクの外）。窓に家具が映るパスはない | – | – |
 
 ### 【実際】実行順と合成順
 
-実行順（`D/run_shot_Z7.sh`。Z も同じ構成）：
+実行順（[repo] `cg/handoff/codex-2026-11-04-Z/handoff_dataset/run_shot_Z7.sh`。Z も同じ構成）：
 
 ```
 1 render_Z7.py p09                → 前景（100%）
@@ -174,7 +196,7 @@ k1 = k2 = 0           window_height_m = 2.486115036375903      revision = "T"
 6. sRGB に変換
 7. 粒状ノイズ（σ 1.25/255 × α）
 
-個別に確認するには、`scripts/decompose_layers.py out_Z p09 <dest>` で 22 枚に分けます。分けたものをもう一度合成すると、納品画像との差は 50 px が ±1/255 でした（再実行して一致）。
+個別に確認するには、[repo] `cg/handoff/technical_guide/scripts/decompose_layers.py`（実行例：`python3 decompose_layers.py out_Z p09 <出力先>`、handoff_dataset で実行） で 22 枚に分けます。分けたものをもう一度合成すると、納品画像との差は 50 px が ±1/255 でした（再実行して一致）。
 
 ### 【推奨】足りないものを足すなら
 

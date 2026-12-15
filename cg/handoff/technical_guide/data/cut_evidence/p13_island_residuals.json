@@ -1,0 +1,33 @@
+{
+  "status": "fit controls, not independent validation",
+  "raster_plan_vertices": [
+    [
+      159,
+      230
+    ],
+    [
+      194,
+      242
+    ],
+    [
+      216,
+      182
+    ],
+    [
+      216,
+      120
+    ],
+    [
+      201,
+      114
+    ]
+  ],
+  "errors_ref_1368_px": [
+    0.29094070552656864,
+    6.9784542058998715,
+    6.347849118945533,
+    1.9495538134447314,
+    17.89431395002281
+  ],
+  "note": "Base plane is traced from original plan, not deformed per photograph."
+}
