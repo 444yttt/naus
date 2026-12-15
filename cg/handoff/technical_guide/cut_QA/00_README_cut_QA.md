@@ -27,6 +27,8 @@ written: 2026-12-15
 
 ## 一緒に読むもの
 
+- dot への指示書（読む順番・守ること・最初の報告）：[repo] `cg/handoff/technical_guide/cut_QA/01_INSTRUCTIONS_for_dot.md`
+
 - 全体の技術指南：[repo] `cg/handoff/technical_guide/harajuku.md`
 - 根拠の JSON・MD の写し：[repo] `cg/handoff/technical_guide/data/cut_evidence/`。元の場所は各 Q&A に書いてあります。
 - スクリプト：[repo] `cg/handoff/technical_guide/scripts/`
