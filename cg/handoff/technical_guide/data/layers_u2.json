@@ -1,0 +1,26 @@
+{
+  "base_lt_0.05_px": 0,
+  "branch": "prior",
+  "environment_gain": 1.0027170671993784,
+  "contrast_correlation": 0.09895910989917249,
+  "fit_pixels": 199430,
+  "grain_sigma_8bit": 0.6500000087544322,
+  "compare_to_production": {
+    "file": "/work/hj/handoff_dataset/out_Z/u2_full_composite.png",
+    "max_abs_diff": 1,
+    "pixels_differing": 140,
+    "pixels_total": 24470208
+  },
+  "outside_effect_mask_vs_photo": {
+    "pixels": 14187309,
+    "max_abs_diff": 1,
+    "mean": 3.752179735659055e-05
+  },
+  "cast_factor_min": 0.0011488795280456543,
+  "contact_factor_min": 0.30000001192092896,
+  "block_pixels_gt_0.01": 4842474,
+  "size": [
+    5712,
+    4284
+  ]
+}

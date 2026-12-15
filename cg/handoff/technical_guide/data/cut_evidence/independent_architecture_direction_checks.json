@@ -1,0 +1,51 @@
+[
+  {
+    "shot": "p09",
+    "feature": "Balcony window head / independent",
+    "measured_endpoints_1368": [
+      [
+        0,
+        680
+      ],
+      [
+        774,
+        826
+      ]
+    ],
+    "endpoint_direction_deviation_1368_px": 1.350701818222774,
+    "status": "manual holdout direction check, not metric survey"
+  },
+  {
+    "shot": "p13",
+    "feature": "Rear window head / independent",
+    "measured_endpoints_1368": [
+      [
+        885,
+        810
+      ],
+      [
+        1032,
+        804
+      ]
+    ],
+    "endpoint_direction_deviation_1368_px": 1.1216546818412194,
+    "status": "manual holdout direction check, not metric survey"
+  },
+  {
+    "shot": "p13",
+    "feature": "Kitchen wall counter edge / independent",
+    "measured_endpoints_1368": [
+      [
+        1139.8,
+        1007.6
+      ],
+      [
+        1261.5,
+        1057.9
+      ]
+    ],
+    "endpoint_direction_deviation_1368_px": 0.8957591130373004,
+    "status": "manual holdout direction check, not metric survey",
+    "source": "LSD line on physical front countertop edge, p13; unused in fit"
+  }
+]
