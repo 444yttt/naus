@@ -1,0 +1,26 @@
+{
+  "base_lt_0.05_px": 5404,
+  "branch": "calibrated",
+  "environment_gain": 2.205036097407406,
+  "contrast_correlation": 0.12961494557505807,
+  "fit_pixels": 250838,
+  "grain_sigma_8bit": 1.2500000442378223,
+  "compare_to_production": {
+    "file": "/work/hj/handoff_dataset/out_Z/p09_full_composite.png",
+    "max_abs_diff": 1,
+    "pixels_differing": 50,
+    "pixels_total": 12192768
+  },
+  "outside_effect_mask_vs_photo": {
+    "pixels": 7312270,
+    "max_abs_diff": 1,
+    "mean": 1.299186162436562e-05
+  },
+  "cast_factor_min": 0.0001304149627685547,
+  "contact_factor_min": 0.30000001192092896,
+  "block_pixels_gt_0.01": 4019459,
+  "size": [
+    3024,
+    4032
+  ]
+}

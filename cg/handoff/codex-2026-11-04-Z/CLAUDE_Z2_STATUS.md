@@ -14,7 +14,7 @@
 - 納品ZIP：`Harajuku_3LDK_delivery_Z2.zip`（226,901,442 bytes、SHA256 beb5036b…ffe1dde、CRC・展開確認済み）。GitHub Releaseはこのセッションから作成不可（403）のため、ブランチ `harajuku-cg-delivery-z2` に90MBの分割3つと `restore_release.py` を置いた（Codexの引き継ぎと同じ復元形式）。
 
 ## 注意
-- リポジトリ直下の `cg/`（layout P など）は千鳥ヶ淵リビングの別案件。原宿3LDKとは無関係で、変更していない。
+- リポジトリ直下の `cg/`（layout P など）は浜松町（東京タワー側の窓のある物件）の写真合成パイプライン。原宿3LDKとは別案件で、変更していない（2026-12-15 訂正：以前「千鳥ヶ淵」と書いたのは誤り。詳細は `cg/handoff/technical_guide/hamamatsucho.md`）。
 - `*_Z2.py` は `handoff_dataset/` 直下（Release展開後のフォルダー）で動く前提。出力は `out_Z2/`。
 
 ## 完了の確認（2026-11-04 ユーザー回答）

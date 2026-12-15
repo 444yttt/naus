@@ -1,0 +1,1315 @@
+[
+{
+"mat": " Soup_plate",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": " Soup_plate14",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": " Soup_plate_ncl1_1",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": " Soup_plate_ncl1_2",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "AV_grey_fabric_study",
+"objs": [
+"beolab-28_fabric_curtain_off"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.85,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.05,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Balcony_reflection_photo",
+"objs": [
+"Balcony_reflection_photo"
+],
+"n": 1,
+"nodes": [
+"TEX_IMAGE",
+"EMISSION",
+"OUTPUT_MATERIAL"
+]
+},
+{
+"mat": "Black_Anthracite",
+"objs": [
+"C-Object001",
+"C-TORII_SMA0",
+"C-TORII_SMA1"
+],
+"n": 21,
+"Base Color": [
+0.022,
+0.025,
+0.028
+],
+"Metallic": 0.78,
+"Roughness": 0.3,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Book_charcoal_Z5",
+"objs": [
+"Coffee_book_Z5_1"
+],
+"n": 1,
+"Base Color": [
+0.05,
+0.05,
+0.05
+],
+"Metallic": 0.0,
+"Roughness": 0.7,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Book_linen_Z5",
+"objs": [
+"Coffee_book_Z5_0"
+],
+"n": 1,
+"Base Color": [
+0.62,
+0.58,
+0.52
+],
+"Metallic": 0.0,
+"Roughness": 0.8,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.2,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Book_pages_Z5",
+"objs": [
+"Coffee_book_Z5_0",
+"Coffee_book_Z5_1",
+"Coffee_book_Z5_2"
+],
+"n": 3,
+"Base Color": [
+0.78,
+0.76,
+0.7
+],
+"Metallic": 0.0,
+"Roughness": 0.9,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Book_sage_Z5",
+"objs": [
+"Coffee_book_Z5_2"
+],
+"n": 1,
+"Base Color": [
+0.22,
+0.26,
+0.22
+],
+"Metallic": 0.0,
+"Roughness": 0.75,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Bread_and_butter_plate_no_1",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Carrara_procedural_not_scan",
+"objs": [
+"IVRESSE_Carrara_top",
+"Kitchen_wall_counter"
+],
+"n": 2,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.24,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Ceramic.001",
+"objs": [
+"Plant_Z7_Monstera"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": "LINK",
+"Roughness": "LINK",
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Charcoal_stained_oak",
+"objs": [
+"beolab-28_wooden_curtain_off"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.4,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Diagonal_reflection_photo",
+"objs": [
+"Diagonal_reflection_photo"
+],
+"n": 1,
+"nodes": [
+"TEX_IMAGE",
+"EMISSION",
+"OUTPUT_MATERIAL"
+]
+},
+{
+"mat": "Eames_dark_wood_refined",
+"objs": [
+"SEAT-OUTER_SHELL_BACK (C-Gro",
+"SEAT-OUTER_SHELL_BOTTOM (C-G"
+],
+"n": 2,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.38,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.12,
+"Coat Roughness": 0.28,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Eames_ivory_leather_PROVISIONAL",
+"objs": [
+"SEAT-FABRIC (C-Group#4)"
+],
+"n": 1,
+"Base Color": [
+0.62,
+0.56,
+0.46
+],
+"Metallic": 0.0,
+"Roughness": 0.42,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Ernest_dark_wood_grain_Z5",
+"objs": [
+"Ernest_DEALER_FBX_table_0",
+"Ernest_DEALER_FBX_table_1",
+"Ernest_rear_table"
+],
+"n": 3,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": "LINK",
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.3,
+"Coat Roughness": 0.18,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Ernest_dark_wood_study",
+"objs": [
+"Kitchen_cabinet",
+"Rear_table_support"
+],
+"n": 2,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.22,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.2,
+"Coat Roughness": 0.16,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Glazed_vase_Z5",
+"objs": [
+"Coffee_vase_Z5"
+],
+"n": 1,
+"Base Color": [
+0.8,
+0.78,
+0.72
+],
+"Metallic": 0.0,
+"Roughness": 0.3,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.3,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Golden_Brown",
+"objs": [
+"C-TORII_SMAL",
+"Linha_Warehouse_group_0"
+],
+"n": 2,
+"Base Color": [
+0.16,
+0.105,
+0.055
+],
+"Metallic": 0.7,
+"Roughness": 0.27,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Lamp_opal_white_Z5",
+"objs": [
+"Dining_lamp_Z5_0_shade",
+"Dining_lamp_Z5_1_shade",
+"Dining_lamp_Z5_2_shade"
+],
+"n": 3,
+"Base Color": [
+0.92,
+0.92,
+0.9
+],
+"Metallic": 0.0,
+"Roughness": 0.22,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.4,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Lamp_white_body_Z5",
+"objs": [
+"Dining_lamp_Z5_0_body",
+"Dining_lamp_Z5_1_body",
+"Dining_lamp_Z5_2_body"
+],
+"n": 3,
+"Base Color": [
+0.88,
+0.88,
+0.86
+],
+"Metallic": 0.0,
+"Roughness": 0.35,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Large_bowl_hdeco",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Large_round_platter_black",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Leather_placemat_saddle_Z5",
+"objs": [
+"Placemat_Z5_0",
+"Placemat_Z5_1",
+"Placemat_Z5_2"
+],
+"n": 6,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.42,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.15,
+"Coat Roughness": 0.35,
+"Sheen Weight": 0.08,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Leather_stitch_thread_Z5",
+"objs": [
+"Placemat_Z5_0_stitch",
+"Placemat_Z5_1_stitch",
+"Placemat_Z5_2_stitch"
+],
+"n": 6,
+"Base Color": [
+0.1,
+0.075,
+0.055
+],
+"Metallic": 0.0,
+"Roughness": 0.7,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "LilyGreen.001",
+"objs": [
+"Plant_Z7_Monstera"
+],
+"n": 1,
+"Base Color": [
+0.054,
+0.094,
+0.02
+],
+"Metallic": 0.0,
+"Roughness": 0.5,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Linha_downloaded_marble_image_not_verified_slab",
+"objs": [
+"Linha_Warehouse_group_0"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.24,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Monstera.001",
+"objs": [
+"Plant_Z7_Monstera"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.5,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": "LINK"
+},
+{
+"mat": "Natural_stone_tile_unselected",
+"objs": [
+"TV_tile_photo_recess"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.72,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "OLED_screen_off",
+"objs": [
+"OLED_glass"
+],
+"n": 1,
+"Base Color": [
+0.005,
+0.008,
+0.012
+],
+"Metallic": 0.18,
+"Roughness": 0.1,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Photo_floor_reflection_receiver",
+"objs": [
+"LDK_floor"
+],
+"n": 1,
+"Base Color": [
+0.17,
+0.15,
+0.13
+],
+"Metallic": 0.0,
+"Roughness": 1.0,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.18,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Planter_soil_Z7",
+"objs": [
+"Plant_Z7_Monstera_soil",
+"Plant_Z7_PachiraL_soil",
+"Plant_Z7_PachiraS_soil"
+],
+"n": 3,
+"Base Color": [
+0.035,
+0.026,
+0.019
+],
+"Metallic": 0.0,
+"Roughness": 0.95,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Planter_stone_warmgrey_Z7",
+"objs": [
+"Plant_Z7_Monstera_planter",
+"Plant_Z7_PachiraL_planter",
+"Plant_Z7_PachiraS_planter"
+],
+"n": 3,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.82,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Round_platter",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Round_platter1458",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Shedir02_Burro_colour_study",
+"objs": [
+"Ernest_DEALER_FBX_module_A",
+"Ernest_DEALER_FBX_module_B",
+"Ernest_DEALER_FBX_module_C"
+],
+"n": 5,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.46,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.13,
+"Coat Roughness": 0.32,
+"Sheen Weight": 0.45,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Shindo_Natural_official_finish_Z",
+"objs": [
+"Shindo_Natural_4000x3500_Z"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": "LINK",
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.22,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Small_cup_grey",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Small_cup_grey11",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Small_cup_grey11.001",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Small_cup_grey_ncl1_1",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Soil.001",
+"objs": [
+"Plant_Z7_Monstera"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": "LINK",
+"Roughness": "LINK",
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Soy_dish",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Sterling_silver_polished",
+"objs": [
+"Flatware_Z5_0_fork",
+"Flatware_Z5_0_knife",
+"Flatware_Z5_0_spoon"
+],
+"n": 24,
+"Base Color": [
+0.93,
+0.92,
+0.9
+],
+"Metallic": 1.0,
+"Roughness": "LINK",
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Stoneware_bowl_Z5",
+"objs": [
+"Coffee_bowl_Z5"
+],
+"n": 1,
+"Base Color": [
+0.16,
+0.15,
+0.14
+],
+"Metallic": 0.0,
+"Roughness": 0.55,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Torii_light_grey_fabric_code_pending",
+"objs": [
+"C-Object001",
+"C-TORII_SMA0",
+"C-TORII_SMA1"
+],
+"n": 5,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.62,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.18,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Travertine_object_Z5",
+"objs": [
+"Coffee_sphere_Z5"
+],
+"n": 1,
+"Base Color": [
+0.7,
+0.64,
+0.55
+],
+"Metallic": 0.0,
+"Roughness": 0.6,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Warm_white_wall",
+"objs": [
+"Ceiling",
+"Existing_island_plan_proxy",
+"Hall_return"
+],
+"n": 6,
+"Base Color": [
+0.72,
+0.7,
+0.66
+],
+"Metallic": 0.0,
+"Roughness": 0.85,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "Wood.001",
+"objs": [
+"Plant_Z7_Monstera"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": "LINK",
+"Roughness": "LINK",
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "black_ceramic",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": [
+0.012,
+0.012,
+0.013
+],
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "pachira_aquatica_01_bark",
+"objs": [
+"Plant_Z7_PachiraL_bark"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": "LINK",
+"IOR": 1.45,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "pachira_aquatica_01_bark.001",
+"objs": [
+"Plant_Z7_PachiraS_bark"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": "LINK",
+"IOR": 1.45,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "pachira_aquatica_01_leaves",
+"objs": [
+"Plant_Z7_PachiraL_leaves"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": "LINK",
+"IOR": 1.45,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.3,
+"Alpha": "LINK"
+},
+{
+"mat": "pachira_aquatica_01_leaves.001",
+"objs": [
+"Plant_Z7_PachiraS_leaves"
+],
+"n": 1,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": "LINK",
+"IOR": 1.45,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.0,
+"Coat Roughness": 0.03,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.3,
+"Alpha": "LINK"
+},
+{
+"mat": "saucer_plate_black",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "vray Material #1491171",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": [
+0.8,
+0.8,
+0.8
+],
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "vray Material #1491172",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": [
+0.8,
+0.8,
+0.8
+],
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "vray Material #1491173",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": [
+0.8,
+0.8,
+0.8
+],
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "vray Material #1491174",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": [
+0.8,
+0.8,
+0.8
+],
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "white_ceramic",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": [
+0.86,
+0.86,
+0.85
+],
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "печать",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "печать3",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": [
+0.8,
+0.8,
+0.8
+],
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "рпара",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+},
+{
+"mat": "рпара11",
+"objs": [
+"Plate_Z5_0_dinner",
+"Plate_Z5_0_presentation",
+"Plate_Z5_1_dinner"
+],
+"n": 12,
+"Base Color": "LINK",
+"Metallic": 0.0,
+"Roughness": 0.12,
+"IOR": 1.5,
+"Transmission Weight": 0.0,
+"Coat Weight": 0.8,
+"Coat Roughness": 0.04,
+"Sheen Weight": 0.0,
+"Specular IOR Level": 0.5,
+"Alpha": 1.0
+}
+]

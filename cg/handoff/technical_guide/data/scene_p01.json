@@ -1,0 +1,915 @@
+{
+ "file": "/work/hj/handoff_dataset/out_Z/p01_photo_scene.blend",
+ "lights": [
+  {
+   "name": "Sun_estimated_from_floor_shadows",
+   "type": "SUN",
+   "loc": [
+    0.0,
+    -5.0,
+    8.0
+   ],
+   "dir_-Z": [
+    -0.1061,
+    0.634,
+    -0.766
+   ],
+   "energy": 2.5,
+   "color": [
+    1.0,
+    0.95,
+    0.86
+   ],
+   "specular_factor": 1.0,
+   "diffuse_factor": 1.0,
+   "volume_factor": 1.0,
+   "cast_shadow": true,
+   "hide_render": false,
+   "ray_vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "volume_scatter": true,
+    "shadow": true
+   },
+   "is_portal": false,
+   "max_bounces": 1024,
+   "angle_deg": 0.65,
+   "elev_deg": 50.0,
+   "azimuth_toward_deg_from+Y_cw": 170.5
+  },
+  {
+   "name": "Balcony_window_sky",
+   "type": "AREA",
+   "loc": [
+    4.7,
+    -0.12,
+    1.4
+   ],
+   "dir_-Z": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "energy": 492.0,
+   "color": [
+    0.78,
+    0.87,
+    1.0
+   ],
+   "specular_factor": 0.0,
+   "diffuse_factor": 1.0,
+   "volume_factor": 1.0,
+   "cast_shadow": true,
+   "hide_render": false,
+   "ray_vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": false,
+    "transmission": true,
+    "volume_scatter": true,
+    "shadow": true
+   },
+   "is_portal": false,
+   "max_bounces": 1024,
+   "shape": "RECTANGLE",
+   "size": 9.399999618530273,
+   "size_y": 2.5,
+   "spread_deg": 180.0
+  },
+  {
+   "name": "Diagonal_window_sky",
+   "type": "AREA",
+   "loc": [
+    2.4,
+    6.55,
+    1.4
+   ],
+   "dir_-Z": [
+    0.9371,
+    -0.349,
+    0.0
+   ],
+   "energy": 656.0,
+   "color": [
+    0.8,
+    0.89,
+    1.0
+   ],
+   "specular_factor": 0.0,
+   "diffuse_factor": 1.0,
+   "volume_factor": 1.0,
+   "cast_shadow": true,
+   "hide_render": false,
+   "ray_vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": false,
+    "transmission": true,
+    "volume_scatter": true,
+    "shadow": true
+   },
+   "is_portal": false,
+   "max_bounces": 1024,
+   "shape": "RECTANGLE",
+   "size": 13.5,
+   "size_y": 2.5,
+   "spread_deg": 180.0
+  },
+  {
+   "name": "Window_low_green_bounce_estimate",
+   "type": "AREA",
+   "loc": [
+    4.7,
+    -0.11,
+    0.6
+   ],
+   "dir_-Z": [
+    0.0,
+    0.9701,
+    0.2425
+   ],
+   "energy": 90.0,
+   "color": [
+    0.8,
+    1.0,
+    0.84
+   ],
+   "specular_factor": 0.0,
+   "diffuse_factor": 1.0,
+   "volume_factor": 1.0,
+   "cast_shadow": true,
+   "hide_render": false,
+   "ray_vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": false,
+    "transmission": true,
+    "volume_scatter": true,
+    "shadow": true
+   },
+   "is_portal": false,
+   "max_bounces": 1024,
+   "shape": "RECTANGLE",
+   "size": 8.0,
+   "size_y": 1.0,
+   "spread_deg": 180.0
+  },
+  {
+   "name": "Eames_ceiling_return_X",
+   "type": "AREA",
+   "loc": [
+    3.1,
+    1.7,
+    2.38
+   ],
+   "dir_-Z": [
+    -0.586,
+    0.0628,
+    -0.8079
+   ],
+   "energy": 180.0,
+   "color": [
+    1.0,
+    0.94,
+    0.84
+   ],
+   "specular_factor": 0.0,
+   "diffuse_factor": 1.0,
+   "volume_factor": 1.0,
+   "cast_shadow": true,
+   "hide_render": false,
+   "ray_vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": false,
+    "transmission": true,
+    "volume_scatter": true,
+    "shadow": true
+   },
+   "is_portal": false,
+   "max_bounces": 1024,
+   "shape": "DISK",
+   "size": 2.4000000953674316,
+   "size_y": 0.25,
+   "spread_deg": 180.0
+  },
+  {
+   "name": "Sunlit_balcony_floor_return_Y",
+   "type": "AREA",
+   "loc": [
+    4.7,
+    -0.1,
+    0.22
+   ],
+   "dir_-Z": [
+    0.0,
+    0.984,
+    0.1781
+   ],
+   "energy": 200.0,
+   "color": [
+    1.0,
+    0.72,
+    0.32
+   ],
+   "specular_factor": 0.0,
+   "diffuse_factor": 1.0,
+   "volume_factor": 1.0,
+   "cast_shadow": true,
+   "hide_render": false,
+   "ray_vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": false,
+    "transmission": true,
+    "volume_scatter": true,
+    "shadow": true
+   },
+   "is_portal": false,
+   "max_bounces": 1024,
+   "shape": "RECTANGLE",
+   "size": 9.0,
+   "size_y": 0.6000000238418579,
+   "spread_deg": 180.0
+  },
+  {
+   "name": "Diagonal_sky_bay_return_Y",
+   "type": "AREA",
+   "loc": [
+    1.55,
+    4.54,
+    1.45
+   ],
+   "dir_-Z": [
+    0.9371,
+    -0.349,
+    0.0
+   ],
+   "energy": 800.0,
+   "color": [
+    0.65,
+    0.82,
+    1.0
+   ],
+   "specular_factor": 0.0,
+   "diffuse_factor": 1.0,
+   "volume_factor": 1.0,
+   "cast_shadow": true,
+   "hide_render": false,
+   "ray_vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": false,
+    "transmission": true,
+    "volume_scatter": true,
+    "shadow": true
+   },
+   "is_portal": false,
+   "max_bounces": 1024,
+   "shape": "RECTANGLE",
+   "size": 3.0,
+   "size_y": 2.200000047683716,
+   "spread_deg": 180.0
+  }
+ ],
+ "world_links": [
+  [
+   "Background.Background",
+   "World Output.Surface"
+  ]
+ ],
+ "world_nodes": [
+  {
+   "name": "Background",
+   "type": "BACKGROUND",
+   "Color": [
+    0.7,
+    0.82,
+    1.0,
+    1.0
+   ],
+   "Strength": 0.12,
+   "Weight": 0.0
+  },
+  {
+   "name": "World Output",
+   "type": "OUTPUT_WORLD"
+  }
+ ],
+ "color": {
+  "display": "sRGB",
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": -1.5,
+  "gamma": 1.0,
+  "use_curve": false,
+  "sequencer": "sRGB"
+ },
+ "render": {
+  "engine": "CYCLES",
+  "res": [
+   3174,
+   4233,
+   100
+  ],
+  "border": true,
+  "film_transparent": true,
+  "transparent_glass": false,
+  "samples": 24,
+  "adaptive": true,
+  "adaptive_threshold": 0.019999999552965164,
+  "adaptive_min": 8,
+  "denoise": true,
+  "denoiser": "OPENIMAGEDENOISE",
+  "denoise_input": "RGB_ALBEDO_NORMAL",
+  "denoise_prefilter": "ACCURATE",
+  "bounces": {
+   "max_bounces": 12,
+   "diffuse_bounces": 6,
+   "glossy_bounces": 8,
+   "transmission_bounces": 8,
+   "transparent_max_bounces": 8,
+   "volume_bounces": 0
+  },
+  "clamp_direct": 0.0,
+  "clamp_indirect": 10.0,
+  "caustics": [
+   true,
+   true
+  ],
+  "blur_glossy": 1.0,
+  "filter_width": 1.5,
+  "seed": 0,
+  "use_animated_seed": false,
+  "light_tree": true,
+  "img_format": [
+   "PNG",
+   "16",
+   "RGBA",
+   "FOLLOW_SCENE"
+  ],
+  "threads": [
+   "FIXED",
+   10
+  ]
+ },
+ "camera": {
+  "loc": [
+   6.6321,
+   2.2355,
+   1.4755
+  ],
+  "dir": [
+   -0.9358,
+   0.3526,
+   0.005
+  ],
+  "lens": 34.4245719909668,
+  "sensor": [
+   "HORIZONTAL",
+   36.0
+  ],
+  "shift": [
+   0.0,
+   0.0
+  ],
+  "clip": [
+   0.029999999329447746,
+   200.0
+  ],
+  "dof": false
+ },
+ "passes": {
+  "use_pass_combined": true,
+  "use_pass_cryptomatte_accurate": true,
+  "use_pass_material_index": true,
+  "use_pass_normal": true,
+  "use_pass_object_index": true,
+  "use_pass_position": true,
+  "use_pass_shadow_catcher": true
+ },
+ "compositor_links": [
+  [
+   "Render Layers.Image",
+   "Composite.Image"
+  ],
+  [
+   "Render Layers.Image",
+   "File Output.Image"
+  ],
+  [
+   "Render Layers.Shadow Catcher",
+   "File Output.Shadow Catcher"
+  ],
+  [
+   "Render Layers.Position",
+   "File Output.Position"
+  ],
+  [
+   "Render Layers.Normal",
+   "File Output.Normal"
+  ],
+  [
+   "Render Layers.IndexMA",
+   "File Output.IndexMA"
+  ],
+  [
+   "Render Layers.IndexOB",
+   "File Output.IndexOB"
+  ]
+ ],
+ "compositor": [
+  {
+   "name": "Render Layers",
+   "type": "R_LAYERS"
+  },
+  {
+   "name": "Composite",
+   "type": "COMPOSITE"
+  },
+  {
+   "name": "File Output",
+   "type": "OUTPUT_FILE",
+   "base": "C:\\Users\\akaay\\Documents\\Codex\\2026-11-03\\codex-3d\\handoff_dataset\\out_Z\\p01_full_passes",
+   "fmt": [
+    "OPEN_EXR_MULTILAYER",
+    "16",
+    "ZIP",
+    "FOLLOW_SCENE"
+   ],
+   "slots": [
+    "Image",
+    "Shadow Catcher",
+    "Normal",
+    "IndexOB",
+    "IndexMA",
+    "Position"
+   ]
+  }
+ ],
+ "special_objects": [
+  {
+   "name": "LDK_floor",
+   "catcher": true,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": true,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Photo_floor_reflection_receiver"
+   ],
+   "dims": [
+    9.398,
+    13.1,
+    0.14
+   ]
+  },
+  {
+   "name": "Ceiling",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Warm_white_wall"
+   ],
+   "dims": [
+    9.398,
+    13.1,
+    0.12
+   ]
+  },
+  {
+   "name": "TV_back_wall",
+   "catcher": true,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": true,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Warm_white_wall"
+   ],
+   "dims": [
+    0.16,
+    4.7,
+    2.7
+   ]
+  },
+  {
+   "name": "Kitchen_wall",
+   "catcher": true,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": true,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Warm_white_wall"
+   ],
+   "dims": [
+    0.18,
+    8.0,
+    2.7
+   ]
+  },
+  {
+   "name": "Hall_return",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Warm_white_wall"
+   ],
+   "dims": [
+    2.45,
+    0.18,
+    2.7
+   ]
+  },
+  {
+   "name": "Kitchen_top_wall",
+   "catcher": true,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": true,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Warm_white_wall"
+   ],
+   "dims": [
+    2.3,
+    0.18,
+    2.7
+   ]
+  },
+  {
+   "name": "Kitchen_cabinet",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Ernest_dark_wood_study"
+   ],
+   "dims": [
+    0.64,
+    0.69,
+    0.86
+   ]
+  },
+  {
+   "name": "Kitchen_cabinet.001",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Ernest_dark_wood_study"
+   ],
+   "dims": [
+    0.64,
+    0.69,
+    0.86
+   ]
+  },
+  {
+   "name": "Kitchen_cabinet.002",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Ernest_dark_wood_study"
+   ],
+   "dims": [
+    0.64,
+    0.69,
+    0.86
+   ]
+  },
+  {
+   "name": "Kitchen_cabinet.003",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Ernest_dark_wood_study"
+   ],
+   "dims": [
+    0.64,
+    0.69,
+    0.86
+   ]
+  },
+  {
+   "name": "Kitchen_cabinet.004",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Ernest_dark_wood_study"
+   ],
+   "dims": [
+    0.64,
+    0.69,
+    0.86
+   ]
+  },
+  {
+   "name": "Kitchen_cabinet.005",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Ernest_dark_wood_study"
+   ],
+   "dims": [
+    0.64,
+    0.69,
+    0.86
+   ]
+  },
+  {
+   "name": "Kitchen_cabinet.006",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Ernest_dark_wood_study"
+   ],
+   "dims": [
+    0.64,
+    0.69,
+    0.86
+   ]
+  },
+  {
+   "name": "Kitchen_cabinet.007",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Ernest_dark_wood_study"
+   ],
+   "dims": [
+    0.64,
+    0.69,
+    0.86
+   ]
+  },
+  {
+   "name": "Kitchen_cabinet.008",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Ernest_dark_wood_study"
+   ],
+   "dims": [
+    0.64,
+    0.69,
+    0.86
+   ]
+  },
+  {
+   "name": "Kitchen_wall_counter",
+   "catcher": true,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": true,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Carrara_procedural_not_scan"
+   ],
+   "dims": [
+    0.72,
+    6.15,
+    0.05
+   ]
+  },
+  {
+   "name": "Sink",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Black_Anthracite"
+   ],
+   "dims": [
+    0.43,
+    0.65,
+    0.016
+   ]
+  },
+  {
+   "name": "Faucet",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Black_Anthracite"
+   ],
+   "dims": [
+    0.266,
+    0.027,
+    0.353
+   ]
+  },
+  {
+   "name": "Existing_island_plan_proxy",
+   "catcher": true,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": true,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [
+    "Warm_white_wall"
+   ],
+   "dims": [
+    1.619,
+    3.636,
+    0.91
+   ]
+  },
+  {
+   "name": "Balcony_reflection_photo",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": false,
+    "glossy": true,
+    "transmission": false,
+    "shadow": false
+   },
+   "mats": [
+    "Balcony_reflection_photo"
+   ],
+   "dims": [
+    9.4,
+    0.0,
+    2.7
+   ]
+  },
+  {
+   "name": "Diagonal_reflection_photo",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": false,
+    "glossy": true,
+    "transmission": false,
+    "shadow": false
+   },
+   "mats": [
+    "Diagonal_reflection_photo"
+   ],
+   "dims": [
+    4.88,
+    13.1,
+    2.7
+   ]
+  },
+  {
+   "name": "Balcony_overhang_estimated",
+   "catcher": false,
+   "holdout": false,
+   "hide_render": false,
+   "vis": {
+    "camera": false,
+    "diffuse": true,
+    "glossy": true,
+    "transmission": true,
+    "shadow": true
+   },
+   "mats": [],
+   "dims": [
+    10.0,
+    0.7,
+    0.1
+   ]
+  }
+ ],
+ "n_objects": 141
+}
